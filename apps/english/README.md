@@ -2,7 +2,7 @@
 
 A local, dark, minimal web app: each day is one deep listening episode and one speaking topic, done in a fullscreen focus mode.
 
-- **Listening:** [BBC Learning English: 6 Minute English](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english) with a custom player, a first-listen quiz, dictation and shadowing
+- **Listening:** a 5-level ladder, from slow learner news to real tech podcasts (see *Listening ladder*), with a custom player, a first-listen check, unknown-word marking, a spoken retell, dictation and shadowing
 - **Speaking:** 70 topics from [`fde-speaking-topics.md`](../../fde-speaking-topics.md): a social warm-up block for conversation apps (talking about yourself and Vietnam, then asking back), then 60 topics for a Forward Deployed Engineer: explain technical concepts to non-technical people, behavioural interview questions, and work situations. Each topic teaches first, then three shrinking rounds, recorded and transcribed. (The old IELTS list is in `archive/`.)
 
 Everything runs on your PC. Whisper ([faster-whisper](https://github.com/SYSTRAN/faster-whisper)) handles both sentence timings for listening and transcripts of your own speaking.
@@ -31,7 +31,7 @@ Open http://localhost:3000. The first Whisper run downloads the ~480 MB `small.e
 | Part | What |
 |---|---|
 | Review | Flashcards first: up to 15 due cards (change it on `/speaking`). On day 7 a second, uncapped catch-up session is added |
-| Listening | 1 **deep** episode: listen → quiz → dictation → shadow → review |
+| Listening | 1 episode from your level: listen → quiz (or check) → words → retell. Dictation, shadowing and the transcript are extra tabs |
 | Speaking | Follows the 7-day rhythm from the topics file (below) |
 
 Press **Begin** to go fullscreen with only today's plan. If you leave fullscreen (Esc, Alt+Tab), a *Focus paused* screen covers everything, and timers, recording and audio freeze until you click *Return to focus*. You can leave once everything is done, or by holding *End early* for 5 seconds.
@@ -88,10 +88,27 @@ At 4 new words a day, expect roughly 16 due cards a day in month 1 and 35 by mon
 ## Listening tools
 
 - **Player:** play/pause, seek, speed (click cycles 0.75 / 1 / 1.25×). Skipping, A–B loop and sentence replay are on the keyboard (below)
-- **Quiz:** first about 8 **understanding** questions on the conversation (main idea, details, who thinks what), then the BBC weekly question, listen-and-fill-the-gap, and vocabulary matching last. Everything counts towards your first-listen score, which is saved from your first attempt.
-- **Dictation:** sentence by sentence with a word diff, or write the whole script
+- **Check** (podcast levels, which have no quiz): after the blind listen, say how much you understood. Only the first answer counts.
+- **Words:** listen again with the text and tap every word you didn't fully know (tap two words for a phrase). The meaning comes from [dictionaryapi.dev](https://dictionaryapi.dev) (only the word is sent; `DICTIONARY_URL` to change it), or write your own. The side panel shows your unknown-word share; around 3% or less is comfortable listening. At the end of the episode your words become flashcards with the sentence you heard them in, and the card back can play that sentence from the episode.
+- **Retell:** retell the episode in one minute; Whisper transcribes it and shows which of your new words you used.
+- **Quiz** (BBC): first about 8 **understanding** questions on the conversation (main idea, details, who thinks what), then the BBC weekly question, listen-and-fill-the-gap, and vocabulary matching last. Everything counts towards your first-listen score, which is saved from your first attempt.
+- **Dictation** (extra, best 1–2× a week: it trains the ear): sentence by sentence with a word diff, or write the whole script
 - **Shadowing:** auto-pause after each sentence, repeat N times, record yourself
-- **Level-up check:** over your last 10 episodes, first-listen quiz ≥ 80% and first-try dictation ≥ 90%
+- **Move-up check:** over your last 5 episodes at your level, first-listen understanding ≥ 80% and unknown words ≤ 3%. Then the Listening page offers the next level; you can also switch any time ("easier day" / "try").
+
+### Listening ladder
+
+The levels live in [`content/sources.json`](content/sources.json):
+
+| Level | Source | Why it's this level |
+|---|---|---|
+| 1 | VOA Learning English (archive) | Slow, limited vocabulary, American |
+| 2 | BBC 6 Minute English | Scripted chat, vocabulary explained, British |
+| 3 | TED Talks Daily | Natural speed, real vocabulary, speakers from everywhere |
+| 4 | BBC Global News Podcast | Full-speed news, many accents and phone lines |
+| 5 | Software Engineering Daily | Unscripted technical conversations |
+
+Levels 1 and 3–5 are podcast RSS feeds: the app fetches the newest 60 episodes per source (twice a day at most), downloads an episode's audio when you open it, and Whisper writes the transcript and sentence timings in one pass (`scripts/ingest.py`). Long shows keep only the first 10–12 minutes. Audio stays in `data/`; nothing is committed. Personal study use only.
 
 ### Keyboard shortcuts (listening)
 
@@ -116,6 +133,7 @@ At 4 new words a day, expect roughly 16 due cards a day in month 1 and 35 by mon
 | `TOPICS_FILE` | `../../fde-speaking-topics.md` | where the speaking topics come from |
 | `APP_DATA_DIR` | `./data` | database and media folder (useful for testing) |
 | `LANGUAGETOOL_URL` | public API | grammar check endpoint for flashcard sentences |
+| `DICTIONARY_URL` | dictionaryapi.dev | dictionary for words you mark while listening |
 
 ## Data
 

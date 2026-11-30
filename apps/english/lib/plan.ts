@@ -1,4 +1,6 @@
 import { db, getEpisodeRows, localDay } from "./db";
+import { currentLevel } from "./listening/level";
+import { sourceIdOf } from "./listening/sources";
 import { DAY_LABEL, itemKey, type DayType, type PlanItem, type TodayPlan } from "./plan-types";
 import { activeCardCount, sessionStatus } from "./flashcards/store";
 import { completedTopicCounts, getSettings, recentRecordings, saveSettings } from "./speaking/store";
@@ -64,7 +66,11 @@ function speakingItem(t: Topic, sessionKind: "new" | "revisit" | "monthly"): Pla
 }
 
 function listeningCandidates(exclude: string[]) {
-  const rows = getEpisodeRows().filter((e) => e.status !== "done" && !exclude.includes(e.id));
+  const all = getEpisodeRows().filter((e) => e.status !== "done" && !exclude.includes(e.id));
+  // your current rung of the listening ladder; any source if its feed hasn't been fetched yet
+  const level = currentLevel().source.id;
+  const atLevel = all.filter((e) => sourceIdOf(e.id) === level);
+  const rows = atLevel.length ? atLevel : all;
   return [...rows.filter((e) => e.status === "in-progress"), ...rows.filter((e) => e.status === "new")];
 }
 

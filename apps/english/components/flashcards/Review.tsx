@@ -185,6 +185,7 @@ function CardReview({ item, position, onRated }: { item: Item; position: string;
         <h2 className="text-4xl font-semibold tracking-tight">{card.term}</h2>
         {card.definition && <p className="text-lg text-foreground/85">{card.definition}</p>}
         {card.example && <Example text={card.example} term={card.term} />}
+        {card.source === "episode" && card.example && <SentenceClip cardId={card.id} />}
       </div>
 
       <section className="space-y-4">
@@ -236,6 +237,28 @@ function CardReview({ item, position, onRated }: { item: Item; position: string;
       </section>
     </div>
   );
+}
+
+/** Play the sentence where you met the word, from the episode audio. */
+function SentenceClip({ cardId }: { cardId: number }) {
+  const [clip, setClip] = useState<{ src: string; start: number; end: number } | null>(null);
+  useEffect(() => {
+    api<{ clip: typeof clip }>(`/api/cards/${cardId}/clip`).then((r) => setClip(r.clip), () => {});
+  }, [cardId]);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  if (!clip) return null;
+  const play = () => {
+    const a = (audio.current ??= new Audio(clip.src));
+    a.pause();
+    a.ontimeupdate = () => a.currentTime >= clip.end + 0.15 && a.pause();
+    const start = () => {
+      a.currentTime = clip.start;
+      void a.play();
+    };
+    if (a.readyState >= 1) start();
+    else a.addEventListener("loadedmetadata", start, { once: true }); // Safari ignores seeking before metadata
+  };
+  return <button className="link" onClick={play}>▶ hear it in the episode</button>;
 }
 
 function Example({ text, term }: { text: string; term: string }) {

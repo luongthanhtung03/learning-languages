@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
-import type { Alignment, EpisodeDetail, EpisodeStatus, EpisodeSummary, StudyMode } from "./types";
+import type { Alignment, EpisodeDetail, EpisodeStatus, EpisodeSummary, StudyMode, UnknownWord } from "./types";
 
 export const DATA_DIR = process.env.APP_DATA_DIR ?? path.join(process.cwd(), "data");
 
@@ -76,6 +76,19 @@ export function db(): DatabaseSync {
     CREATE TABLE IF NOT EXISTS stories (
       id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, situation TEXT, task TEXT,
       action TEXT, result TEXT, lesson TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+    );
+
+    -- words you didn't know in an episode, tapped in its transcript
+    CREATE TABLE IF NOT EXISTS unknown_words (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, episode_id TEXT NOT NULL, sentence_idx INTEGER NOT NULL,
+      term TEXT NOT NULL, definition TEXT, created_at TEXT NOT NULL,
+      UNIQUE (episode_id, sentence_idx, term)
+    );
+
+    -- retelling an episode aloud after listening, transcribed by Whisper
+    CREATE TABLE IF NOT EXISTS retells (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, episode_id TEXT NOT NULL, duration REAL, file TEXT NOT NULL,
+      status TEXT NOT NULL, error TEXT, words TEXT, text TEXT, stats TEXT, created_at TEXT NOT NULL
     );
 
     -- active study seconds per local day
@@ -193,6 +206,14 @@ export function addQuizAttempt(id: string, score: number, total: number, details
   ).run(total ? score / total : 0, id);
 }
 
+/** Feed episodes have no quiz: your own estimate of how much you understood on the first listen. */
+export function setSelfCheck(id: string, understood: number) {
+  markStarted(id);
+  db()
+    .prepare("UPDATE episode_status SET first_listen_score = ? WHERE episode_id = ? AND first_listen_score IS NULL")
+    .run(Math.min(Math.max(understood, 0), 1), id);
+}
+
 export function addDictationAttempt(id: string, sentenceIdx: number, accuracy: number, text: string, speed: number) {
   markStarted(id);
   const d = db();
@@ -218,6 +239,35 @@ export function getEpisodeProgress(id: string) {
     .prepare("SELECT score, total, at FROM quiz_attempts WHERE episode_id = ? ORDER BY at")
     .all(id) as { score: number; total: number; at: string }[];
   return { status: getStatus(id), dictation, quizzes };
+}
+
+// ---------- unknown words ----------
+
+export function listUnknownWords(episodeId: string): UnknownWord[] {
+  return db().prepare("SELECT * FROM unknown_words WHERE episode_id = ? ORDER BY sentence_idx, id").all(episodeId) as UnknownWord[];
+}
+
+export function addUnknownWord(episodeId: string, sentenceIdx: number, term: string, definition: string | null) {
+  markStarted(episodeId);
+  db()
+    .prepare(
+      `INSERT INTO unknown_words (episode_id, sentence_idx, term, definition, created_at) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(episode_id, sentence_idx, term) DO UPDATE SET definition = excluded.definition`,
+    )
+    .run(episodeId, sentenceIdx, term, definition, now());
+}
+
+export function removeUnknownWord(episodeId: string, sentenceIdx: number, term: string) {
+  db().prepare("DELETE FROM unknown_words WHERE episode_id = ? AND sentence_idx = ? AND term = ?").run(episodeId, sentenceIdx, term);
+}
+
+/** You went through the Words step: zero marked words now means "knew them all", not "never checked". */
+export function markWordsChecked(episodeId: string) {
+  db().prepare("INSERT OR IGNORE INTO meta (key, value) VALUES (?, ?)").run(`words_checked:${episodeId}`, now());
+}
+
+export function wordsChecked(episodeId: string) {
+  return !!db().prepare("SELECT 1 FROM meta WHERE key = ?").get(`words_checked:${episodeId}`);
 }
 
 // ---------- dashboard ----------

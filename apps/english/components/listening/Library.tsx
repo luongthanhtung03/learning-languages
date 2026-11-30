@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { api, pct } from "@/lib/client";
-import type { Dashboard, EpisodeRow } from "@/lib/db";
-import { ListeningStats } from "./ListeningStats";
+import type { EpisodeRow } from "@/lib/db";
+import { sourceIdOf, SOURCES } from "@/lib/listening/sources";
+import { ListeningStats, type ListeningDash } from "./ListeningStats";
 
 const PAGE = 30;
 const STATUSES = [
@@ -16,7 +17,8 @@ const STATUSES = [
 
 export function Library() {
   const [episodes, setEpisodes] = useState<EpisodeRow[] | null>(null);
-  const [dash, setDash] = useState<Dashboard | null>(null);
+  const [dash, setDash] = useState<ListeningDash | null>(null);
+  const [source, setSource] = useState<string | null>(null); // null = your current level
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
@@ -24,42 +26,57 @@ export function Library() {
   const [refreshing, setRefreshing] = useState(false);
 
   const load = (refresh = false) =>
-    api<{ episodes: EpisodeRow[] }>(`/api/episodes${refresh ? "?refresh=1" : ""}`).then(
+    api<{ episodes: EpisodeRow[]; warning: string | null }>(`/api/episodes${refresh ? "?refresh=1" : ""}`).then(
       (r) => {
         setEpisodes(r.episodes);
-        setError(null);
+        setError(r.warning);
       },
       (e: Error) => setError(e.message),
     );
 
   useEffect(() => {
-    api<{ episodes: EpisodeRow[] }>("/api/episodes").then(
-      (r) => setEpisodes(r.episodes),
+    api<{ episodes: EpisodeRow[]; warning: string | null }>("/api/episodes").then(
+      (r) => (setEpisodes(r.episodes), setError(r.warning)),
       (e: Error) => setError(e.message),
     );
-    api<Dashboard>("/api/progress").then(setDash);
+    api<ListeningDash>("/api/progress").then(setDash);
   }, []);
 
+  const shown = source ?? dash?.ladder.source.id ?? null;
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return (episodes ?? []).filter(
       (e) =>
+        (!shown || sourceIdOf(e.id) === shown) &&
         (status === "all" || e.status === status) &&
         (!needle || e.title.toLowerCase().includes(needle) || e.description.toLowerCase().includes(needle) || e.date.startsWith(needle)),
     );
-  }, [episodes, q, status]);
+  }, [episodes, q, status, shown]);
 
   return (
     <main className="enter-stagger mx-auto w-full max-w-4xl space-y-14 px-6 py-12">
       <header className="space-y-8">
         <div>
           <h1 className="text-4xl font-semibold tracking-tight">Listening</h1>
-          <p className="mt-2 text-sm text-muted">BBC 6 Minute English · one deep episode a day</p>
+          <p className="mt-2 text-sm text-muted">
+            {dash ? `Level ${dash.ladder.level} · ${dash.ladder.source.name}` : "…"} · one episode a day, harder step by step
+          </p>
         </div>
-        {dash && <ListeningStats dash={dash} />}
+        {dash && <ListeningStats dash={dash} onChange={(d) => (setDash(d), setSource(null))} />}
       </header>
 
       <section className="space-y-6">
+        <div className="flex flex-wrap gap-2 text-sm">
+          {SOURCES.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => (setSource(s.id), setLimit(PAGE))}
+              className={`rounded-full px-3 py-1 transition ${shown === s.id ? "bg-listen text-background" : "bg-surface text-muted hover:text-foreground"}`}
+            >
+              {s.level} · {s.name}
+            </button>
+          ))}
+        </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <input
             className="input max-w-56 py-1.5 text-sm"
@@ -93,8 +110,9 @@ export function Library() {
             {refreshing ? "checking…" : "check for new"}
           </button>
         </div>
-        {error && <p className="text-sm text-bad">Couldn&apos;t load episodes from the BBC: {error}</p>}
+        {error && <p className="text-sm text-bad">Couldn&apos;t refresh: {error}</p>}
         {!episodes && !error && <p className="text-muted">Loading episodes…</p>}
+        {episodes && !filtered.length && <p className="text-sm text-muted">No episodes here yet. Try &quot;check for new&quot; (it needs the internet).</p>}
         <ul>
           {filtered.slice(0, limit).map((e) => (
             <li key={e.id}>

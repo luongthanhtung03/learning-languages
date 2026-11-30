@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isFeedEpisode } from "@/lib/listening/sources";
 import type { EpisodeDetail } from "@/lib/types";
 import { usePlayer } from "../player";
 
@@ -81,7 +82,7 @@ export function ListenPanel({
           </button>
           {ep.worksheetPdf && <a className="link" href={ep.worksheetPdf} target="_blank" rel="noreferrer">worksheet</a>}
           {ep.transcriptPdf && <a className="link" href={ep.transcriptPdf} target="_blank" rel="noreferrer">transcript pdf</a>}
-          <a className="link" href={`https://www.bbc.co.uk${ep.path}`} target="_blank" rel="noreferrer">bbc</a>
+          {!isFeedEpisode(ep.id) && <a className="link" href={`https://www.bbc.co.uk${ep.path}`} target="_blank" rel="noreferrer">bbc</a>}
         </div>
         {showVocab && (
           <dl className="enter-stagger space-y-3 text-sm">

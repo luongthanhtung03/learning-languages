@@ -1,3 +1,5 @@
+import { refreshSource } from "@/lib/listening/feeds";
+import { currentLevel } from "@/lib/listening/level";
 import { addRound, addTopic, getPlan, skipItem, today } from "@/lib/plan";
 
 const dateParam = (request: Request) => {
@@ -7,6 +9,7 @@ const dateParam = (request: Request) => {
 
 export async function GET(request: Request) {
   try {
+    await refreshSource(currentLevel().source).catch(() => {}); // fetch your level's feed if it's stale; offline is fine
     return Response.json(getPlan(dateParam(request)));
   } catch (e) {
     return Response.json({ error: (e as Error).message }, { status: 500 });

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/client";
 import type { Alignment, EpisodeDetail, Timing } from "@/lib/types";
+import { isFeedEpisode } from "@/lib/listening/sources";
 import { termRegex } from "@/lib/listening/vocab";
 import { usePlayer } from "../player";
 
@@ -151,7 +152,7 @@ export function TranscriptPanel({
         <section className="flex flex-col items-start gap-1.5">
           {ep.worksheetPdf && <a className="link" href={ep.worksheetPdf} target="_blank" rel="noreferrer">worksheet</a>}
           {ep.transcriptPdf && <a className="link" href={ep.transcriptPdf} target="_blank" rel="noreferrer">transcript pdf</a>}
-          <a className="link" href={`https://www.bbc.co.uk${ep.path}`} target="_blank" rel="noreferrer">bbc</a>
+          {!isFeedEpisode(ep.id) && <a className="link" href={`https://www.bbc.co.uk${ep.path}`} target="_blank" rel="noreferrer">bbc</a>}
           {alignment && (
             <button className="link" onClick={() => (edit ? (setEdit(false), setDraft(null)) : setEdit(true))}>
               {edit ? "cancel timing edits" : "fix timings"}

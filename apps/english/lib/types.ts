@@ -45,3 +45,6 @@ export type Alignment = {
 
 export type EpisodeStatus = "new" | "in-progress" | "done";
 export type StudyMode = "deep" | "light";
+
+/** A word or phrase you marked as unknown in an episode's transcript. */
+export type UnknownWord = { id: number; episode_id: string; sentence_idx: number; term: string; definition: string | null; created_at: string };

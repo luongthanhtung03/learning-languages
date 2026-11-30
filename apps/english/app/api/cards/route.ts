@@ -1,3 +1,4 @@
+import { listUnknownWords } from "@/lib/db";
 import { getEpisode } from "@/lib/listening/episodes";
 import { termRegex } from "@/lib/listening/vocab";
 import { addCards, cardsFor, deckOverview } from "@/lib/flashcards/store";
@@ -23,9 +24,23 @@ export async function POST(request: Request) {
   if ("episodeId" in body) {
     const ep = await getEpisode(body.episodeId);
     const keep = new Set(body.terms);
+    // words you marked: the definition you chose and the exact sentence you heard
+    const mine = listUnknownWords(ep.id).filter((w) => keep.has(w.term));
+    const mineTerms = new Set(mine.map((w) => w.term.toLowerCase()));
+    addCards(
+      mine.map((w) => ({
+        kind: "word" as const,
+        term: w.term,
+        definition: w.definition,
+        example: ep.sentences.find((s) => s.idx === w.sentence_idx)?.text ?? null,
+        source: "episode" as const,
+        source_id: ep.id,
+        source_title: ep.title,
+      })),
+    );
     addCards(
       ep.vocab
-        .filter((v) => keep.has(v.term))
+        .filter((v) => keep.has(v.term) && !mineTerms.has(v.term.toLowerCase()))
         .map((v) => {
           const re = termRegex(v.term);
           const hits = re ? ep.sentences.filter((s) => re.test(s.text)) : [];

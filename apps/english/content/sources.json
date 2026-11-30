@@ -1,0 +1,59 @@
+{
+  "_comment": "The listening ladder, easiest first. Each level is a step up in speed, vocabulary or accent variety. Feed sources are podcast RSS feeds: the app downloads the audio on your PC and Whisper writes the transcript (the first maxMinutes only, for long shows). 'bbc6' is the built-in BBC 6 Minute English scraper.",
+  "levels": [
+    {
+      "level": 1,
+      "id": "voa",
+      "name": "VOA Learning English",
+      "cefr": "B1",
+      "accent": "American",
+      "style": "Slow, clear news read with a limited vocabulary. Easy days, or a warm-up.",
+      "feeds": [
+        "https://learningenglish.voanews.com/podcast/?zoneId=3521",
+        "https://learningenglish.voanews.com/podcast/?zoneId=1579"
+      ],
+      "maxMinutes": null,
+      "note": "An archive: VOA stopped publishing in March 2025, but the episodes still download."
+    },
+    {
+      "level": 2,
+      "id": "bbc6",
+      "name": "BBC 6 Minute English",
+      "cefr": "B1–B2",
+      "accent": "British",
+      "style": "Two hosts in a scripted chat, with the vocabulary explained.",
+      "feeds": [],
+      "maxMinutes": null
+    },
+    {
+      "level": 3,
+      "id": "ted",
+      "name": "TED Talks Daily",
+      "cefr": "B2–C1",
+      "accent": "Speakers from around the world",
+      "style": "Prepared talks at natural speed, with real-world vocabulary. A short sponsor message may come first.",
+      "feeds": ["https://feeds.feedburner.com/TEDTalks_audio"],
+      "maxMinutes": 12
+    },
+    {
+      "level": 4,
+      "id": "bbcnews",
+      "name": "BBC Global News Podcast",
+      "cefr": "C1",
+      "accent": "Reporters and guests from many countries",
+      "style": "Real news at full speed. Many voices, phone lines and accents.",
+      "feeds": ["https://podcasts.files.bbci.co.uk/p02nq0gn.rss"],
+      "maxMinutes": 10
+    },
+    {
+      "level": 5,
+      "id": "sed",
+      "name": "Software Engineering Daily",
+      "cefr": "C1+",
+      "accent": "Engineers from many countries",
+      "style": "Unscripted technical conversations: the talk of an FDE's working day.",
+      "feeds": ["https://softwareengineeringdaily.com/feed/podcast/"],
+      "maxMinutes": 12
+    }
+  ]
+}

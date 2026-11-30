@@ -83,9 +83,41 @@ export function runPython(script: string, args: string[], job: WhisperJob) {
   });
 }
 
-export async function download(url: string, file: string) {
-  if (fs.existsSync(file) && fs.statSync(file).size > 0) return;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Audio download failed (${res.status})`);
-  fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+const MAX_AUDIO_BYTES = 300 * 1024 * 1024; // a 2-hour podcast is ~120 MB
+
+const g2 = globalThis as unknown as { __downloads?: Map<string, Promise<void>> };
+const downloads = (g2.__downloads ??= new Map());
+
+/** Download episode audio once, even if the audio route and a Whisper job ask at the same time. */
+export function download(url: string, file: string) {
+  if (fs.existsSync(file) && fs.statSync(file).size > 0) return Promise.resolve();
+  const running = downloads.get(file);
+  if (running) return running;
+  const p = fetchTo(url, file).finally(() => downloads.delete(file));
+  downloads.set(file, p);
+  return p;
+}
+
+/** HTTPS only, capped, with a timeout. Writes to .part first, so a cut-off download is never mistaken for a finished one. */
+async function fetchTo(url: string, file: string) {
+  if (new URL(url).protocol !== "https:") throw new Error("Audio URL must use https");
+  const res = await fetch(url, { signal: AbortSignal.timeout(10 * 60 * 1000) });
+  if (!res.ok || !res.body) throw new Error(`Audio download failed (${res.status})`);
+  if (Number(res.headers.get("content-length")) > MAX_AUDIO_BYTES) throw new Error("Audio file is too large");
+  const part = `${file}.part`;
+  const out = fs.createWriteStream(part);
+  let size = 0;
+  try {
+    for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+      size += chunk.length;
+      if (size > MAX_AUDIO_BYTES) throw new Error("Audio file is too large");
+      if (!out.write(chunk)) await new Promise<void>((r) => out.once("drain", () => r()));
+    }
+    await new Promise<void>((resolve, reject) => out.end((e?: Error | null) => (e ? reject(e) : resolve())));
+    fs.renameSync(part, file);
+  } catch (e) {
+    out.destroy();
+    fs.rmSync(part, { force: true });
+    throw e;
+  }
 }
