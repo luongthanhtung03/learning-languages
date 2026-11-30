@@ -3,7 +3,7 @@
 A local, dark, minimal web app: each day is one deep listening episode and one speaking topic, done in a fullscreen focus mode.
 
 - **Listening:** [BBC Learning English: 6 Minute English](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english) with a custom player, a first-listen quiz, dictation and shadowing
-- **Speaking:** 60 topics for a Forward Deployed Engineer from [`fde-speaking-topics.md`](../../fde-speaking-topics.md): explain technical concepts to non-technical people, behavioural interview questions, and work situations. Each topic teaches first, then three shrinking rounds, recorded and transcribed. (The old IELTS list is in `archive/`.)
+- **Speaking:** 70 topics from [`fde-speaking-topics.md`](../../fde-speaking-topics.md): a social warm-up block for conversation apps (talking about yourself and Vietnam, then asking back), then 60 topics for a Forward Deployed Engineer: explain technical concepts to non-technical people, behavioural interview questions, and work situations. Each topic teaches first, then three shrinking rounds, recorded and transcribed. (The old IELTS list is in `archive/`.)
 
 Everything runs on your PC. Whisper ([faster-whisper](https://github.com/SYSTRAN/faster-whisper)) handles both sentence timings for listening and transcripts of your own speaking.
 
@@ -47,7 +47,7 @@ Press **Begin** to go fullscreen with only today's plan. If you leave fullscreen
 
 ### One speaking topic
 
-Three topic types: **EX** explain a concept, **BQ** behavioural interview question, **WS** work situation.
+Four topic types: **EX** explain a concept, **BQ** behavioural interview question, **WS** work situation, **SO** social conversation (answer, add a detail, ask back; the pack adds "ask back" questions, shown in Learn and in Round 2 prep).
 
 1. **Learn:** what the concept is (or what the interviewer is really testing), key points, an analogy, words you'll hear, common mistakes, and the answer pattern with sentence starters.
 2. **Reveal:** the topic, the block's language target, the rounds and who each one is for, your secondary target (from the error log) and the filler lifeline.

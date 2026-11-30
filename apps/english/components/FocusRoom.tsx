@@ -9,6 +9,7 @@ import { Review } from "./flashcards/Review";
 import { EpisodeClient } from "./listening/EpisodeClient";
 import { SpeakingSession } from "./speaking/SpeakingSession";
 import { TranscribeTask } from "./speaking/TranscribeTask";
+import { itemSkill, SKILL_STYLE } from "./skill";
 import { itemLabel } from "./Today";
 
 const HOLD_MS = 5000;
@@ -98,7 +99,7 @@ export function FocusRoom() {
                   className={`relative flex items-center gap-2 py-1 text-sm transition ${itemKey(i) === active ? "text-foreground" : "text-muted hover:text-foreground"}`}
                 >
                   <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${i.done ? "bg-accent" : itemKey(i) === active ? "bg-foreground" : "bg-line"}`}
+                    className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${i.done || itemKey(i) === active ? SKILL_STYLE[itemSkill(i)].dot : "bg-line"} ${itemKey(i) === active && !i.done ? "ring-2 ring-offset-2 ring-offset-background ring-line" : ""}`}
                   />
                   {itemLabel(i)}
                 </button>

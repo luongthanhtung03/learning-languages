@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Where your city is, and one image that sums it up",
+    "One famous thing and one thing that surprises foreigners",
+    "A tip for visitors, then ask about their city"
+  ],
+  "phrases": [
+    {
+      "phrase": "it's in the north of",
+      "meaning": "places your city on the map"
+    },
+    {
+      "phrase": "the best way to describe it is",
+      "meaning": "introduces a short picture of a place"
+    },
+    {
+      "phrase": "it's famous for",
+      "meaning": "names what people know a place for"
+    },
+    {
+      "phrase": "it gets really",
+      "meaning": "describes weather or a change, e.g. cold, busy"
+    },
+    {
+      "phrase": "the thing I love most is",
+      "meaning": "shares a personal favourite"
+    },
+    {
+      "phrase": "it's a bit like",
+      "meaning": "a simple comparison that helps people imagine it"
+    },
+    {
+      "phrase": "if you ever visit",
+      "meaning": "introduces a tip for visitors"
+    },
+    {
+      "phrase": "how about your city?",
+      "meaning": "hands the turn back"
+    }
+  ],
+  "learn": {
+    "explain": "\"Where are you from?\" is the most common question on any language app, and it is a gift: you know it is coming, so you can prepare a good answer. Most people say \"Vietnam\" and stop, or list facts like a travel guide. A better answer paints a small picture. Say where your city is, give one image that sums it up, then add one thing that surprises foreigners. Surprise is what makes people ask more. Finish with a tip for visitors and a question about their home. That last step matters: while your partner talks about their city, you get a rest and new things to ask about.",
+    "points": [
+      "It places the city simply: capital or not, north or south.",
+      "It includes one surprise, like the cold winters, that invites a question.",
+      "It ends by asking about the partner's city."
+    ],
+    "mistakes": [
+      "Listing statistics, like population and area, that nobody remembers.",
+      "Using Vietnamese words without explaining them (say \"hoa sữa, a kind of flower\").",
+      "Saying only \"It's a nice city\" with no picture."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Where",
+      "starter": "I'm from [your city]. It's in the [north / centre / south] of Vietnam."
+    },
+    {
+      "step": "Picture",
+      "starter": "The best way to describe it is [three words]."
+    },
+    {
+      "step": "Surprise",
+      "starter": "Most people don't know that [one surprise]."
+    },
+    {
+      "step": "Tip + ask",
+      "starter": "If you ever visit, [one tip]. How about your city?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "I am from Vietnam.",
+      "strong": "I'm from [your city], [where it is in Vietnam].",
+      "why": "A city plus where it is gives a picture. \"Vietnam\" alone gives nothing to ask about."
+    },
+    {
+      "weak": "My city has many motorbike.",
+      "strong": "My city has [a number] of motorbikes, so crossing the road is a real skill.",
+      "why": "Plural -s on \"motorbikes\", and a consequence makes the fact come alive."
+    },
+    {
+      "weak": "The weather is hot.",
+      "strong": "Most people think it's hot all year, but [what the weather is really like].",
+      "why": "Correcting a common belief is more interesting than a plain fact."
+    },
+    {
+      "weak": "You should come to visit.",
+      "strong": "If you ever visit, eat on a tiny plastic stool on the street.",
+      "why": "A concrete tip is easier to remember than a general invitation."
+    },
+    {
+      "weak": "It is very beautiful city.",
+      "strong": "It's a really beautiful city, especially [your favourite season or place].",
+      "why": "Put \"a\" before a singular noun. \"Especially\" adds a detail."
+    }
+  ],
+  "model": "I'm from [your city]. It's in the [north / centre / south] of Vietnam, [near what]. The best way to describe it is [three words that sum it up]. It's famous for [one famous thing], [explain it in one simple sentence, because your partner has never seen it]. And like everywhere in Vietnam, there are motorbikes everywhere, so crossing the road is a skill you learn fast: walk slowly and never stop. The weather surprises people. Most people think Vietnam is hot all year, but in my city it gets really [what the weather is really like, and when]. The thing I love most is [your favourite thing about your city], [one detail that makes it real]. If you ever visit, [one practical tip, like where to eat]. It's a bit like [a comparison your partner knows]. How about your city? What's it famous for?",
+  "short": "I'm from [your city], in the [north / centre / south] of Vietnam. It's famous for [one famous thing]. People are surprised that [one surprise]. If you ever visit, [one tip, like where to eat]. The thing I love most is [your favourite thing]. How about your city? What's it famous for?",
+  "followUps": [
+    {
+      "q": "Is it safe to cross the road? I've heard it's crazy.",
+      "answer": "Ha, it looks crazy, but there's a trick. Walk slowly and steadily, and don't stop or run. The motorbikes watch you and go around you. It's a bit like a river flowing around a rock. The first time is scary, but after a day you get used to it. Is the traffic bad where you live?"
+    },
+    {
+      "q": "What should I eat first in your city?",
+      "answer": "Definitely [your city's best dish], [what it is in one simple sentence]. Have it [when locals eat it]. And if you like sweet things, try [a dessert or drink]. What's the one dish a visitor must try in your country?"
+    },
+    {
+      "q": "Would you live anywhere else in Vietnam?",
+      "answer": "Hmm, [your honest answer], because [one reason]. [Another city] is [how it's different from yours]. It's a bit like [a comparison]. Is there a rivalry like that between cities in your country?"
+    }
+  ],
+  "selfCheck": [
+    "Did I say where my city is in one sentence?",
+    "Did I give one surprise that invites a question?",
+    "Did I explain any Vietnamese words I used?",
+    "Did I end by asking about my partner's city?"
+  ],
+  "askBack": [
+    "How about your city? What's it famous for?",
+    "Have you ever been to Southeast Asia?",
+    "What's the weather like where you are right now?",
+    "Is your city big, or more like a small town?",
+    "What should I eat first if I visit your country?"
+  ]
+}

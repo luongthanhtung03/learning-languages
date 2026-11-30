@@ -1,11 +1,14 @@
-# 60 Speaking Topics — Forward Deployed Engineer track
+# 70 Speaking Topics — Forward Deployed Engineer track, plus a social warm-up
 
-Built for one goal: getting and doing an FDE job. An FDE spends the day explaining technical things to people who are not engineers, answering "why" questions from customers, and working inside a team. At 1 topic/day with the weekly rhythm this runs about **12 weeks**, then starts again.
+Built for one goal: getting and doing an FDE job. An FDE spends the day explaining technical things to people who are not engineers, answering "why" questions from customers, and working inside a team. At 1 topic/day with the weekly rhythm this runs about **14 weeks**, then starts again.
+
+Block 1 is different: everyday social talk for conversation apps like Episoden, where calls drift to "where are you from?" and culture. It comes first because those calls are happening now.
 
 Topic types:
 - **EX** = Explain a technical concept. Same content for three audiences: an engineer, a non-technical manager, an executive.
 - **BQ** = Behavioural interview question. Answer with a real story (STAR: Situation, Task, Action, Result).
 - **WS** = Work situation. Someone at work says something; you reply as if it is real.
+- **SO** = Social conversation. A stranger asks about you or your country. Answer, add a detail or a short story, then ask back so the talk keeps going.
 
 ---
 
@@ -13,7 +16,7 @@ Topic types:
 
 Learn first, then three runs that get shorter. Saying the same content in less time (the 4-3-2 drill) is what builds fluency.
 
-| Step | EX | BQ / WS | Focus |
+| Step | EX | BQ / WS / SO | Focus |
 |---|---|---|---|
 | Learn | read | read | The concept, what a good answer shows, the answer pattern. |
 | 1 | 2:00 · to an engineer | 2:00 · cold | Content only. Don't stop. No notes. |
@@ -37,7 +40,23 @@ Move to the next block when you've done all 10.
 
 ---
 
-## Block 1 — Core systems explained
+## Block 1 — Social: Vietnam and me
+**Language target:** keeping it going (*answer, add a detail, ask back: what about you? / how about in…? / have you ever…?*)
+
+261. (SO) Introduce yourself to a new partner, then keep the conversation going.
+262. (SO) Your partner asks: "Where are you from?" Describe your city to someone who has never been to Vietnam.
+263. (SO) Tell your partner about Tet: what it is and what your family does.
+264. (SO) Your partner wants to try Vietnamese food. Recommend some dishes.
+265. (SO) Talk about coffee culture in Vietnam.
+266. (SO) "So what do you do?" Explain your job to someone who is not in tech.
+267. (SO) Describe daily life in Vietnam: traffic, motorbikes, a normal day.
+268. (SO) "What do you do at the weekend?" Talk about a hobby.
+269. (SO) Tell a travel story: the best or worst trip you have taken.
+270. (SO) Your partner says where they are from. Ask about their country and keep it going.
+
+---
+
+## Block 2 — Core systems explained
 **Language target:** analogy + so-what (*think of it like… / what this means for you is…*)
 
 201. (EX) What is an API?
@@ -53,7 +72,7 @@ Move to the next block when you've done all 10.
 
 ---
 
-## Block 2 — Data & AI explained
+## Block 3 — Data & AI explained
 **Language target:** trade-offs & hedging (*the trade-off is… / it depends on… / in most cases…*)
 
 211. (EX) What is a large language model, and how does it actually work?
@@ -69,7 +88,7 @@ Move to the next block when you've done all 10.
 
 ---
 
-## Block 3 — Interview: you & motivation
+## Block 4 — Interview: you & motivation
 **Language target:** STAR transitions (*the situation was… / what I did was… / as a result…*)
 
 221. (BQ) Tell me about yourself.
@@ -85,7 +104,7 @@ Move to the next block when you've done all 10.
 
 ---
 
-## Block 4 — Interview: hard moments
+## Block 5 — Interview: hard moments
 **Language target:** reflection & ownership (*looking back… / I took responsibility for… / what I learned was…*)
 
 231. (BQ) Tell me about a conflict with a teammate and how you handled it.
@@ -101,7 +120,7 @@ Move to the next block when you've done all 10.
 
 ---
 
-## Block 5 — Customer-facing
+## Block 6 — Customer-facing
 **Language target:** diplomatic language (*I completely understand… / what I'd suggest is… / let me make sure I've got this right…*)
 
 241. (WS) First discovery call. The customer says: "We want to use AI, but we're not sure where to start." Lead the conversation.
@@ -117,7 +136,7 @@ Move to the next block when you've done all 10.
 
 ---
 
-## Block 6 — Team & engineering work
+## Block 7 — Team & engineering work
 **Language target:** signposting & checking understanding (*there are three things… / first… then… / does that make sense so far?*)
 
 251. (WS) Give your daily standup update. Yesterday something blocked you.

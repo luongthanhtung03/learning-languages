@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Why coffee matters in Vietnam, plus one surprising fact",
+    "One or two drinks, explained simply",
+    "Café culture, your habit, then ask theirs"
+  ],
+  "phrases": [
+    {
+      "phrase": "it's a big part of",
+      "meaning": "says something matters in daily life"
+    },
+    {
+      "phrase": "it's much stronger than",
+      "meaning": "compares strength"
+    },
+    {
+      "phrase": "the way we drink it",
+      "meaning": "introduces how people do something"
+    },
+    {
+      "phrase": "it sounds strange, but",
+      "meaning": "prepares them for something unusual"
+    },
+    {
+      "phrase": "it's where people",
+      "meaning": "describes what a place is used for"
+    },
+    {
+      "phrase": "I usually have",
+      "meaning": "describes your habit"
+    },
+    {
+      "phrase": "I'm not a big fan of",
+      "meaning": "a soft way to say you don't like something"
+    },
+    {
+      "phrase": "are you more of a",
+      "meaning": "starts an easy choice question"
+    }
+  ],
+  "learn": {
+    "explain": "Vietnamese coffee is a great topic because it surprises people. Many foreigners don't know that Vietnam grows a huge amount of coffee, or that people drink it with condensed milk and ice. Lead with one surprising fact, then describe one or two drinks the same way you describe food: what it is, how it tastes, and a comparison they know, like tiramisu. Café culture is the human part: people sit for hours, meet friends, and watch the street. Add your own habit so it sounds personal, then ask a simple choice question, like coffee or tea. Choice questions are easy to answer and often lead to a story.",
+    "points": [
+      "It opens with a surprising fact about Vietnamese coffee.",
+      "It explains drinks with a comparison the partner knows.",
+      "It ends with an easy choice question."
+    ],
+    "mistakes": [
+      "Saying \"Vietnamese coffee is very good\" with nothing concrete.",
+      "Saying cà phê sữa đá without explaining what it is.",
+      "Explaining the coffee filter in too much detail."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Fact",
+      "starter": "Coffee is a big part of daily life in Vietnam."
+    },
+    {
+      "step": "Drink",
+      "starter": "The classic is strong coffee with condensed milk, over ice."
+    },
+    {
+      "step": "Culture",
+      "starter": "Cafés are where people meet friends and watch the street."
+    },
+    {
+      "step": "Habit + ask",
+      "starter": "I usually have… Are you more of a coffee or tea person?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "Vietnam coffee is strong.",
+      "strong": "Vietnamese coffee is much stronger than what most people are used to.",
+      "why": "Use the adjective \"Vietnamese\", and compare to make it clear."
+    },
+    {
+      "weak": "We drink coffee with milk.",
+      "strong": "We drink it with sweet condensed milk, over ice.",
+      "why": "\"Condensed milk\" is the detail that surprises people."
+    },
+    {
+      "weak": "Egg coffee is coffee with egg.",
+      "strong": "It sounds strange, but egg coffee tastes like tiramisu in a cup.",
+      "why": "Name the strangeness, then give a comparison they know."
+    },
+    {
+      "weak": "Many people go to café.",
+      "strong": "People go to cafés to meet friends, work, or just watch the street.",
+      "why": "Plural \"cafés\", and the reasons give a picture."
+    },
+    {
+      "weak": "Do you drink coffee?",
+      "strong": "Are you more of a coffee or a tea person?",
+      "why": "A choice question is easier to answer and sounds more natural."
+    }
+  ],
+  "model": "Coffee is a big part of daily life in Vietnam. We're actually one of the biggest coffee producers in the world, mostly robusta beans, so it's much stronger than the coffee most foreigners know. The way we drink it is slow. We use a small metal filter called a phin that sits on top of the cup, and the coffee drips for about five minutes. The classic is cà phê sữa đá: strong coffee with sweet condensed milk, over ice. Then there's egg coffee, from Hanoi. It sounds strange, but it's coffee with a thick, sweet egg cream on top, a bit like tiramisu. Cafés are everywhere, on every street, and it's where people meet friends, work, or just watch the traffic for hours. I usually have [your coffee or tea habit], and I'm not a big fan of [something you don't like]. Are you more of a coffee or a tea person?",
+  "short": "Coffee is a big part of life in Vietnam. Ours is much stronger than most, and the classic is iced coffee with sweet condensed milk. There's also egg coffee from Hanoi. It sounds strange, but it's like tiramisu in a cup. Cafés are where people meet and spend hours. Are you more of a coffee or a tea person?",
+  "followUps": [
+    {
+      "q": "Isn't egg coffee dangerous? Raw egg?",
+      "answer": "Good question, I wondered that too. It's egg yolk whipped with sugar and condensed milk until it's thick, and it sits on hot coffee. It's a bit like the cream in some desserts. Millions of people drink it, so I'd say it's fine, but start with a good café. Would you try it?"
+    },
+    {
+      "q": "How much coffee do Vietnamese people drink?",
+      "answer": "A lot, but in a slow way. Many people have one or two cups a day, often in the morning before work, and the café is part of the routine, like a small break. It's less about grabbing a coffee to go and more about sitting down. What's coffee culture like where you live?"
+    },
+    {
+      "q": "Do young people drink different things?",
+      "answer": "Yes, actually. Young people love milk tea, coconut coffee, and new trends like salt coffee. There are big chains now too, a bit like Starbucks. But the old street cafés are still everywhere. To be honest, [your opinion of the trendy drinks]. What do young people drink in your country?"
+    }
+  ],
+  "selfCheck": [
+    "Did I open with a surprising fact?",
+    "Did I explain each drink with a comparison?",
+    "Did I mention café culture, not only drinks?",
+    "Did I ask an easy choice question at the end?"
+  ],
+  "askBack": [
+    "Are you more of a coffee or a tea person?",
+    "What's coffee culture like where you live?",
+    "Would you try egg coffee?",
+    "How do people usually drink coffee in your country?",
+    "Do you have a favourite café?"
+  ]
+}

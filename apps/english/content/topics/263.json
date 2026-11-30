@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "What Tet is, compared to a holiday they know",
+    "Two or three traditions, each explained in plain words",
+    "Your favourite part, a joke, then ask about their holiday"
+  ],
+  "phrases": [
+    {
+      "phrase": "the biggest holiday of the year",
+      "meaning": "says how important Tet is"
+    },
+    {
+      "phrase": "it's kind of like",
+      "meaning": "compares it to something your partner knows"
+    },
+    {
+      "phrase": "what we usually do is",
+      "meaning": "introduces a routine or tradition"
+    },
+    {
+      "phrase": "it's a tradition to",
+      "meaning": "names a custom"
+    },
+    {
+      "phrase": "lucky money",
+      "meaning": "the money children get at New Year"
+    },
+    {
+      "phrase": "the part I like most is",
+      "meaning": "shares your favourite part"
+    },
+    {
+      "phrase": "to be honest",
+      "meaning": "introduces a personal or funny truth"
+    },
+    {
+      "phrase": "do you have something similar?",
+      "meaning": "hands the turn back"
+    }
+  ],
+  "learn": {
+    "explain": "Tet comes up a lot, especially around January and February, and foreigners love hearing about it. The trick is the comparison: most people have never heard of Tet, but everyone knows Christmas or New Year, so start there. Then pick two or three traditions and explain each one in plain English, because a Vietnamese word on its own means nothing to your partner. Small personal details work better than history. A line like \"my aunt always asks how much I earn\" gets a laugh and a story back; the history of the lunar calendar does not. End by asking about their biggest holiday. Almost everyone has one, and comparing holidays can fill the rest of the call.",
+    "points": [
+      "It compares Tet to a holiday the partner already knows.",
+      "It explains every Vietnamese word right after saying it.",
+      "It adds one personal or funny detail, then asks about their holiday."
+    ],
+    "mistakes": [
+      "Saying \"bánh chưng\" or \"lì xì\" with no explanation.",
+      "Giving a history lesson about the lunar calendar.",
+      "Saying \"Tet is very fun\" with no concrete picture."
+    ]
+  },
+  "framework": [
+    {
+      "step": "What it is",
+      "starter": "Tet is our Lunar New Year, the biggest holiday of the year."
+    },
+    {
+      "step": "Compare",
+      "starter": "It's kind of like Christmas and New Year together."
+    },
+    {
+      "step": "Traditions",
+      "starter": "What we usually do is…"
+    },
+    {
+      "step": "Personal + ask",
+      "starter": "The part I like most is… Do you have something similar?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "Tet is very important holiday.",
+      "strong": "Tet is the most important holiday of the year for us.",
+      "why": "Add \"the\" and \"of the year\". A superlative is clearer than \"very important\"."
+    },
+    {
+      "weak": "We eat bánh chưng.",
+      "strong": "We eat bánh chưng, a square sticky rice cake with pork inside.",
+      "why": "Explain the word right away, or your partner is lost."
+    },
+    {
+      "weak": "We give money to children.",
+      "strong": "Adults give children lucky money in little red envelopes.",
+      "why": "\"Lucky money\" and \"red envelopes\" are the words foreigners know."
+    },
+    {
+      "weak": "Tet is fun.",
+      "strong": "The part I like most is [your favourite part, as a picture].",
+      "why": "A specific feeling is more interesting than a general adjective."
+    },
+    {
+      "weak": "In Tet we visit family.",
+      "strong": "During Tet, we visit our relatives.",
+      "why": "Use \"during\" or \"at\" with holidays, not \"in\"."
+    }
+  ],
+  "model": "Tet is our Lunar New Year, and it's the biggest holiday of the year in Vietnam. It's kind of like Christmas and New Year together: everyone goes back to their hometown, and the whole country slows down for about a week. What we usually do is clean the house before Tet, because you want to sweep away the bad luck of the old year. Then we make or buy bánh chưng, a square sticky rice cake with pork and beans inside, wrapped in leaves. On the first day, it's a tradition to visit relatives and give children lucky money in red envelopes. People also care a lot about who enters your house first in the new year, because that person brings your luck for the whole year, so families choose them carefully. In my family, [one thing your family always does at Tet]. The part I like most is [your favourite part]. To be honest, the part I like least is [a funny or honest detail]. Do you have something similar in your country?",
+  "short": "Tet is our Lunar New Year, the biggest holiday of the year in Vietnam. It's kind of like Christmas and New Year together. We clean the house, eat bánh chưng, a square sticky rice cake, and give children lucky money in red envelopes. The part I like most is [your favourite part]. Do you have something similar?",
+  "followUps": [
+    {
+      "q": "Is Tet the same as Chinese New Year?",
+      "answer": "It's on the same day, because we both use the lunar calendar, so they're kind of like cousins. But the food and customs are different. We eat bánh chưng instead of dumplings, and our zodiac has a cat instead of a rabbit. Do you know your zodiac animal?"
+    },
+    {
+      "q": "How long is the holiday?",
+      "answer": "Officially, it's about a week off work. But in practice, the country slows down for longer: people leave early to travel home, and offices are quiet for days after. It's a bit like the whole country pressing pause. How many days off do you get for your biggest holiday?"
+    },
+    {
+      "q": "What's the best Tet food?",
+      "answer": "For me, it's [your favourite Tet food], [what it is in one simple sentence]. [Why you like it, or a funny detail.] What do you eat on holidays?"
+    }
+  ],
+  "selfCheck": [
+    "Did I compare Tet to a holiday my partner knows?",
+    "Did I explain every Vietnamese word I used?",
+    "Did I add one personal or funny detail?",
+    "Did I ask about their holiday at the end?"
+  ],
+  "askBack": [
+    "Do you have something similar in your country?",
+    "What's the biggest holiday where you live?",
+    "Do you get lucky money or gifts at New Year?",
+    "Do you know your zodiac animal?",
+    "How do you usually celebrate New Year?"
+  ]
+}

@@ -8,12 +8,12 @@ const { termRegex } = await import(new URL("../lib/listening/vocab.ts", import.m
 
 // topic number -> type, from the topics file
 const md = fs.readFileSync(process.env.TOPICS_FILE ?? path.join(root, "..", "..", "fde-speaking-topics.md"), "utf8");
-const types = new Map([...md.matchAll(/^(\d+)\.\s*\((EX|BQ|WS)\)/gm)].map((m) => [Number(m[1]), m[2]]));
+const types = new Map([...md.matchAll(/^(\d+)\.\s*\((EX|BQ|WS|SO)\)/gm)].map((m) => [Number(m[1]), m[2]]));
 const [from, to] = process.argv.slice(2).map(Number);
 if (from) for (const n of types.keys()) if (n < from || n > (to || from)) types.delete(n);
 
 // word targets: [model, short, engineer]
-const TARGET_WORDS = { EX: [190, 70, 140], BQ: [220, 75], WS: [190, 75] };
+const TARGET_WORDS = { EX: [190, 70, 140], BQ: [220, 75], WS: [190, 75], SO: [170, 70] };
 
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const isText = (x, max = Infinity) => typeof x === "string" && x.trim().length > 0 && words(x) <= max;
@@ -60,6 +60,8 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     bad("framework needs 3–5 { step, starter } (starter ≤16 words)");
   if (!Array.isArray(p.betterWays) || p.betterWays.length !== 5 || !p.betterWays.every((x) => x?.weak && x?.strong && x?.why)) bad("betterWays needs 5 { weak, strong, why }");
   if (!Array.isArray(p.followUps) || p.followUps.length !== 3 || !p.followUps.every((x) => isText(x?.q, 30) && isText(x?.answer, 90))) bad("followUps needs 3 { q, answer ≤90 words }");
+  if (type === "SO" && (!Array.isArray(p.askBack) || p.askBack.length < 4 || p.askBack.length > 6 || !p.askBack.every((x) => isText(x, 16))))
+    bad("SO needs 4–6 askBack questions (≤16 words)");
   if (!Array.isArray(p.selfCheck) || p.selfCheck.length < 4 || p.selfCheck.length > 5 || !p.selfCheck.every((x) => isText(x, 20))) bad("selfCheck needs 4–5 short items");
 
   const [m, s, e] = TARGET_WORDS[type];

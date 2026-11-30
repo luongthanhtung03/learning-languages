@@ -11,7 +11,7 @@ import { useFocus } from "../focus-context";
 import { useStudyClock } from "../study-clock";
 import { CountdownRing, MicLevel, StatsTable, TYPE_LABEL } from "./bits";
 import { fmtClock, useCountdown, useRecorder } from "./hooks";
-import { Framework, LearnStep } from "./LearnStep";
+import { AskBack, Framework, LearnStep } from "./LearnStep";
 import { StoryForm, StoryView, useStories } from "./StoryBank";
 import { TranscriptTagger } from "./TranscriptTagger";
 
@@ -54,6 +54,41 @@ export function SpeakingSession(props: Props) {
   if (error) return <p className="text-bad">{error}</p>;
   if (!detail) return <p className="text-muted">Loading topic…</p>;
   return <Session key={detail.session.id} detail={detail} reload={load} onDone={props.onDone} />;
+}
+
+/** Where you are in a 3-round topic, as one label per stage. */
+function sessionSteps(withLearn: boolean) {
+  return [...(withLearn ? ["Learn"] : []), "Round 1", "Review", "Study", "Round 2", "Round 3", "Compare"];
+}
+
+function stepName(step: Step, round: number) {
+  if (step === "learn") return "Learn";
+  if (step === "review") return "Review";
+  if (step === "research") return "Study";
+  if (step === "compare") return "Compare";
+  return `Round ${round + 1}`; // reveal, prep, record, uploading
+}
+
+function StepBar({ steps, current }: { steps: string[]; current: string }) {
+  const at = steps.indexOf(current);
+  return (
+    <ol className="mb-6 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm" aria-label="Progress">
+      {steps.map((s, i) => (
+        <li key={s} className="flex items-center gap-1.5">
+          <span
+            aria-current={i === at ? "step" : undefined}
+            className={`rounded-full px-2.5 py-0.5 transition ${
+              i === at ? "bg-accent font-medium text-background" : i < at ? "bg-accent-soft text-accent" : "text-muted"
+            }`}
+          >
+            {i < at ? "✓ " : ""}
+            {s}
+          </span>
+          {i < steps.length - 1 && <span className="h-px w-3 bg-line" />}
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 function initialStep(d: SessionDetail): { step: Step; round: number } {
@@ -132,6 +167,7 @@ function Session({ detail, reload, onDone }: { detail: SessionDetail; reload: ()
 
   const header = (
     <div className="space-y-3">
+      {multi && <StepBar steps={sessionSteps(!!pack?.learn && session.kind === "new")} current={stepName(step, round)} />}
       <p className="text-sm text-muted">
         {TYPE_LABEL[topic.type] ?? topic.type} · {block.name}
         {session.kind !== "new" && <span className="text-accent"> · {session.kind === "revisit" ? "revisit" : "monthly self-check"}</span>}
@@ -215,6 +251,7 @@ function Session({ detail, reload, onDone }: { detail: SessionDetail; reload: ()
         {cur.round === 2 && (
           <div className="mx-auto max-w-xl space-y-4 text-left text-sm">
             {pack && <Framework pack={pack} compact />}
+            {pack && <AskBack pack={pack} compact />}
             {story && <StoryView story={story} compact />}
             <p className="text-accent">Use: {block.target}</p>
             {session.notes.phrases && <p className="whitespace-pre-line text-foreground/80">{session.notes.phrases}</p>}
@@ -688,6 +725,7 @@ const VERSION_LABEL: Record<TopicType, [string, string]> = {
   EX: ["Manager", "Executive"],
   BQ: ["Full answer", "Tight"],
   WS: ["Full reply", "Tight"],
+  SO: ["Full answer", "Short"],
 };
 
 /** The pack's model answers, with its phrases highlighted and an offline read-aloud (the browser's own voices). */

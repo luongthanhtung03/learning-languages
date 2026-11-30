@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Name one main hobby and how you got into it",
+    "What you like about it, plus one funny or surprising detail",
+    "A second small hobby, then ask about theirs"
+  ],
+  "phrases": [
+    {
+      "phrase": "in my free time",
+      "meaning": "introduces what you do outside work"
+    },
+    {
+      "phrase": "I got into it",
+      "meaning": "says how a hobby started"
+    },
+    {
+      "phrase": "what I like about it is",
+      "meaning": "gives the reason you enjoy it"
+    },
+    {
+      "phrase": "recently I've been",
+      "meaning": "says what you're doing these days"
+    },
+    {
+      "phrase": "I'm not very good at it yet, but",
+      "meaning": "an honest, friendly way to admit your level"
+    },
+    {
+      "phrase": "it helps me",
+      "meaning": "says what you get from it"
+    },
+    {
+      "phrase": "have you ever tried",
+      "meaning": "asks about their experience"
+    },
+    {
+      "phrase": "how about you?",
+      "meaning": "hands the turn back"
+    }
+  ],
+  "learn": {
+    "explain": "\"What do you do at the weekend?\" sounds simple, but many people answer \"I sleep and watch films\" and the topic dies. A hobby answer works when it has a small story: how you got into it, what you like about it, and where you are now. Being honest about your level helps too. \"I'm not very good at it yet\" is friendly and gives your partner a chance to encourage you or share their own experience. A slightly funny or surprising detail, like building your own app to learn, gives them something to ask about. Then ask about their hobbies with a real question, not just \"and you?\".",
+    "points": [
+      "It tells how you got into the hobby, not just its name.",
+      "It adds an honest or funny detail about your level.",
+      "It asks a real question about their hobbies."
+    ],
+    "mistakes": [
+      "Listing hobbies with no story: \"I like music, games, reading\".",
+      "Saying \"I like to sleep\" and stopping there.",
+      "Mixing up \"I'm interesting\" and \"I'm interested\"."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Hobby",
+      "starter": "In my free time, I'm learning languages."
+    },
+    {
+      "step": "Story",
+      "starter": "I got into it because…"
+    },
+    {
+      "step": "Why + now",
+      "starter": "What I like about it is… Recently I've been…"
+    },
+    {
+      "step": "Ask",
+      "starter": "Have you ever tried…? How about you?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "My hobby is learning English.",
+      "strong": "In my free time, I'm learning languages: English now, and Mandarin next.",
+      "why": "\"In my free time\" sounds more natural than \"my hobby is\"."
+    },
+    {
+      "weak": "I start learning because work.",
+      "strong": "I got into it because English is so useful for my work.",
+      "why": "\"Got into it\" is the natural phrase, and \"because\" needs a full clause."
+    },
+    {
+      "weak": "I am not good.",
+      "strong": "I'm not very good at it yet, but I'm getting better.",
+      "why": "\"Yet\" sounds positive and hopeful."
+    },
+    {
+      "weak": "I do my hobby, it is relax.",
+      "strong": "It sounds like work, but it helps me relax.",
+      "why": "\"Relax\" is a verb: say \"it helps me relax\" or \"it's relaxing\"."
+    },
+    {
+      "weak": "And you?",
+      "strong": "How about you? What do you do when you're not working?",
+      "why": "A full question is warmer and easier to answer."
+    }
+  ],
+  "model": "In my free time, my main hobby right now is learning languages. I got into it because English is so useful for my work, and then I realised I actually enjoy it. I even built a small app to practise speaking and listening, which is kind of a hobby inside a hobby. What I like about it is that every conversation, like this one, is a small win. Recently I've been preparing for Mandarin, which I'll start after Tet. I'm not very good at it yet, but I've heard Vietnamese speakers have an advantage, because many Vietnamese words come from Chinese. My other hobby is [a second hobby]. [What you like about it.] It helps me [what it gives you]. At the weekend I also [what you usually do]. Have you ever tried learning a third language? How about you? What do you do at the weekend?",
+  "short": "In my free time, I'm learning languages. I got into it for work, and now I really enjoy it. I even built a small app to practise. Recently I've been preparing for Mandarin. I also like [a second hobby], which helps me [what it gives you]. How about you? What do you do at the weekend?",
+  "followUps": [
+    {
+      "q": "You built an app? What does it do?",
+      "answer": "Ha, yes, a small one, just for me. It gives me a listening episode and a speaking topic each day, records me, and shows where I pause or make mistakes. It's a bit like a personal trainer, but for English. To be honest, building it was almost more fun than using it. Do you use any apps to learn?"
+    },
+    {
+      "q": "Why Mandarin and not Japanese or Korean?",
+      "answer": "Mostly for my future plans. I'm thinking about doing a master's in Taiwan or China, and there's a lot of business with China in Vietnam. Also, many Vietnamese words come from Chinese, so I have a small head start. Korean is popular here too, though, because of K-pop. Have you ever tried an Asian language?"
+    },
+    {
+      "q": "What do you do to get away from screens?",
+      "answer": "Honestly, [your answer]. [One thing you do away from screens.] It's a bit like a small detox. Do you have a hobby that's not on a screen?"
+    }
+  ],
+  "selfCheck": [
+    "Did I say how I got into my hobby?",
+    "Did I add an honest or funny detail?",
+    "Did I avoid just listing hobbies?",
+    "Did I ask a real question about their hobbies?"
+  ],
+  "askBack": [
+    "What do you do when you're not working?",
+    "Have you ever tried learning a third language?",
+    "How did you get into that?",
+    "Do you have a hobby that's not on a screen?",
+    "Do you use any apps to learn?"
+  ]
+}

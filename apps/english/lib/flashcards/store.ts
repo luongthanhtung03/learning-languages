@@ -107,11 +107,14 @@ export function sessionCards(session: 1 | 2, date = today()) {
 
 // ---------- patterns ----------
 
-function currentBlock() {
+/** The current block, and every block you've reached: the current one plus any with a finished topic (order-independent). */
+function blockProgress() {
   const book = loadTopics();
   const counts = completedTopicCounts();
   const pass = Math.min(...book.topics.map((t) => counts.get(t.no) ?? 0));
-  return book.topics.find((t) => (counts.get(t.no) ?? 0) === pass)?.block ?? 1;
+  const current = book.topics.find((t) => (counts.get(t.no) ?? 0) === pass)?.block ?? 1;
+  const reached = new Set([current, ...book.topics.filter((t) => (counts.get(t.no) ?? 0) > 0).map((t) => t.block)]);
+  return { current, reached };
 }
 
 type PatternStat = { id: string; uses: number; recent: boolean[]; last: string | null };
@@ -139,8 +142,8 @@ function patternOk(c: Checks | null, rating: number) {
 
 /** Weighted random: weak, unused and current-block patterns come up more often. Only blocks you've reached. */
 export function pickPatterns(n: number): Pattern[] {
-  const block = currentBlock();
-  const pool = PATTERNS.filter((p) => p.block <= block);
+  const { current: block, reached } = blockProgress();
+  const pool = PATTERNS.filter((p) => reached.has(p.block));
   const stats = patternStats();
   const secondary = secondaryTarget();
   const boosted = secondary ? TAG_PATTERN[secondary.tag] : undefined;

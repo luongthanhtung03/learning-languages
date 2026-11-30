@@ -70,11 +70,11 @@ export function TimeSummary({ data }: { data: Data }) {
           </p>
         </div>
         <div className="mt-3 flex h-1 overflow-hidden rounded-full bg-background">
-          <div className="bg-foreground/40 transition-[width] duration-700" style={{ width: pct(data.today.listening) }} />
+          <div className="bg-listen transition-[width] duration-700" style={{ width: pct(data.today.listening) }} />
           <div className="bg-accent transition-[width] duration-700" style={{ width: pct(data.today.speaking) }} />
         </div>
         <p className="mt-2 flex gap-4 text-xs tabular-nums text-muted">
-          <span><span className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-foreground/40" />listen {fmtDuration(data.today.listening)}</span>
+          <span><span className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-listen" />listen {fmtDuration(data.today.listening)}</span>
           <span><span className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-accent" />speak {fmtDuration(data.today.speaking)}</span>
           <span className="ml-auto opacity-0 transition group-hover:opacity-100">details →</span>
         </p>
@@ -92,7 +92,7 @@ export function StudyTime() {
 
   if (!data) return <main className="mx-auto w-full max-w-4xl px-6 py-12 text-muted">Loading…</main>;
   const sum = (s: { listening: number; speaking: number }) => s.listening + s.speaking;
-  const peak = Math.max(1, ...data.days.map(sum));
+  const peak = Math.max(30 * 60, ...data.days.map(sum)); // floor: a few seconds of study shouldn't draw a full bar
 
   const goalTotal = sum(data.goal);
   const doneTotal = sum(data.total);
@@ -118,12 +118,12 @@ export function StudyTime() {
           {data.days.map((d) => (
             <div key={d.day} className="flex h-full flex-1 flex-col justify-end" title={`${d.day} · listen ${fmtDuration(d.listening)} · speak ${fmtDuration(d.speaking)}`}>
               <div className="rounded-t-sm bg-accent" style={{ height: `${(d.speaking / peak) * 100}%` }} />
-              <div className="bg-foreground/40" style={{ height: `${(d.listening / peak) * 100}%` }} />
+              <div className="bg-listen" style={{ height: `${(d.listening / peak) * 100}%` }} />
             </div>
           ))}
         </div>
         <p className="mt-2 flex gap-4 text-xs text-muted">
-          <span><span className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-foreground/40" />listening</span>
+          <span><span className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-listen" />listening</span>
           <span><span className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-accent" />speaking</span>
         </p>
       </section>

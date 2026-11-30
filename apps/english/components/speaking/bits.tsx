@@ -99,4 +99,5 @@ export const TYPE_LABEL: Record<string, string> = {
   EX: "Explain a concept",
   BQ: "Behavioural interview",
   WS: "Work situation",
+  SO: "Social conversation",
 };

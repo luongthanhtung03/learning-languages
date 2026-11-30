@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Your name, plus an easy nickname, and where you're from",
+    "Your job in one plain sentence, then one real interest",
+    "End with a question that hands them the turn"
+  ],
+  "phrases": [
+    {
+      "phrase": "nice to meet you",
+      "meaning": "a friendly opener at the start of a call"
+    },
+    {
+      "phrase": "people usually call me",
+      "meaning": "introduces an easier nickname"
+    },
+    {
+      "phrase": "I work as",
+      "meaning": "states your job simply"
+    },
+    {
+      "phrase": "to be honest",
+      "meaning": "makes the next part sound personal and natural"
+    },
+    {
+      "phrase": "these days I'm really into",
+      "meaning": "introduces something you enjoy right now"
+    },
+    {
+      "phrase": "what about you?",
+      "meaning": "hands the turn back to your partner"
+    },
+    {
+      "phrase": "how long have you been",
+      "meaning": "starts a follow-up question about time"
+    },
+    {
+      "phrase": "that's interesting",
+      "meaning": "reacts to what your partner said"
+    }
+  ],
+  "learn": {
+    "explain": "On apps like Episoden you have about seven minutes with a stranger, and the first minute decides how the rest goes. A self-introduction is not a CV. Your partner is listening for a hook: one thing they can ask about. If you say only your name, country and job, they have nothing to grab, and the talk stops. So give two or three facts, make one of them personal or a little surprising, then hand the turn back with a question. The goal is not to talk a lot. It is to make the next turn easy for both of you. Thirty to forty-five seconds is enough for a first turn. A long monologue feels like a presentation; short turns with questions feel like a chat.",
+    "points": [
+      "It gives at least one hook: a hobby, a plan or a funny detail to ask about.",
+      "It keeps the job to one plain sentence, with no jargon.",
+      "It ends with an open question, not a yes/no question."
+    ],
+    "mistakes": [
+      "Stopping after \"I'm Tung, from Vietnam, I'm an engineer\" and waiting in silence.",
+      "Asking only yes/no questions like \"Do you like your job?\", which end the topic.",
+      "Talking for two minutes without a pause, like a job interview."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Greet + name",
+      "starter": "Nice to meet you! I'm Tung, but people usually call me Lucky."
+    },
+    {
+      "step": "Where + job",
+      "starter": "I'm from [your city], and I work as a backend engineer."
+    },
+    {
+      "step": "Hook",
+      "starter": "These days I'm really into…"
+    },
+    {
+      "step": "Ask back",
+      "starter": "What about you? Where are you calling from?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "My name is Tung. I come from Vietnam. I am an engineer.",
+      "strong": "I'm Tung, from [your city] in Vietnam. I build the backend of apps, the parts you don't see.",
+      "why": "Three flat facts sound like a form. One small detail gives your partner something to ask about."
+    },
+    {
+      "weak": "And you?",
+      "strong": "What about you? Where are you calling from?",
+      "why": "\"And you?\" works, but a full question shows real interest and is easier to answer."
+    },
+    {
+      "weak": "Do you like your job?",
+      "strong": "What do you enjoy most about your job?",
+      "why": "Open questions (what, how, why) get longer answers than yes/no questions."
+    },
+    {
+      "weak": "Yes.",
+      "strong": "Yes, actually! I started about a year ago, mostly for work.",
+      "why": "Never answer with one word. Add a small detail so the talk has somewhere to go."
+    },
+    {
+      "weak": "I am interesting in languages.",
+      "strong": "I'm really into languages.",
+      "why": "\"Interesting\" describes the thing, \"interested\" describes you. \"Into\" sounds more natural in casual talk."
+    }
+  ],
+  "model": "Hi, nice to meet you! I'm Tung, but people usually call me Lucky. I'm from [your city], in the [north / centre / south] of Vietnam. I work as a backend engineer, so basically I build the parts of apps that you don't see, like payments and data. To be honest, [one true thing about your free time]. These days I'm really into learning languages. I'm working on my English right now, and after Tet, our Lunar New Year, I'm going to start Mandarin, which I'm a bit scared of because of the tones. That's actually why I use this app: I want to talk to real people, not just textbooks. What about you? Where are you calling from, and how long have you been using the app? I'm curious what made you start.",
+  "short": "Nice to meet you! I'm Tung, but people usually call me Lucky. I'm from [your city], and I work as a backend engineer, building the parts of apps you don't see. These days I'm really into languages: English now, and Mandarin after Tet, our Lunar New Year. What about you? Where are you calling from, and what brings you here?",
+  "followUps": [
+    {
+      "q": "Oh, Lucky? Why do people call you that?",
+      "answer": "Ha, good question! [Why you chose the name Lucky.] What about you? Do people ever get your name wrong?"
+    },
+    {
+      "q": "Why do you want to learn Mandarin?",
+      "answer": "Partly for work and partly for the future. A lot of business in Asia happens in Chinese, and I'm thinking about doing a master's in Taiwan or China. Also, Vietnamese has many words from Chinese, so I have a small head start. Have you ever tried learning a language like that?"
+    },
+    {
+      "q": "What does a backend engineer actually do?",
+      "answer": "Think of an app like a restaurant. The screen you see is the dining room, and I work in the kitchen: I make sure orders, payments and data go to the right place. You never see me, but if I do my job badly, your food never arrives. What kind of work do you do?"
+    }
+  ],
+  "selfCheck": [
+    "Did my first turn finish in under 45 seconds?",
+    "Did I give at least one hook my partner could ask about?",
+    "Did I end with an open question?",
+    "Did I answer the follow-up with a detail, not one word?"
+  ],
+  "askBack": [
+    "What about you? Where are you calling from?",
+    "How long have you been learning English?",
+    "What do you do, if you don't mind me asking?",
+    "What made you start using this app?",
+    "Is that a common name in your country?"
+  ]
+}

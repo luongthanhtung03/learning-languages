@@ -1,14 +1,39 @@
 @import "tailwindcss";
 
+/* Light is the default; dark is opt-in via the toggle in the nav (saved in localStorage, applied before paint in app/layout.tsx). */
 :root {
+  color-scheme: light;
+  font-size: 17px;
+  --background: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #eeeae1;
+  --border: #e0dbcf;
+  --foreground: #1d1c1a;
+  --muted: #5d5950;
+  --accent: #a14a07; /* amber, dark enough for small text on the light and soft backgrounds (WCAG AA) */
+  --accent-soft: #fbeedd;
+  --ok: #2f7d4f;
+  --ok-soft: #e2f1e7;
+  --bad: #b42318;
+  --bad-soft: #fbe6e3;
+  --warn: #8a6a00;
+  --warn-soft: #f7efd3;
+  /* one colour per skill: speaking uses the accent */
+  --listen: #1d4ed8;
+  --listen-soft: #e3eafb;
+  --cards: #0f766e;
+  --cards-soft: #dcf1ee;
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
   --background: #0a0a0b;
   --surface: #121214;
   --surface-2: #1a1a1d;
   --border: #232327;
   --foreground: #e9e9ec;
-  --muted: #76767d;
-  --accent: #e3a857; /* soft amber, the only colour */
+  --muted: #8f8f97; /* lighter than before so small labels pass 4.5:1 contrast */
+  --accent: #e3a857;
   --accent-soft: #2a2115;
   --ok: #7cc49a;
   --ok-soft: #14231a;
@@ -16,6 +41,10 @@
   --bad-soft: #2a1715;
   --warn: #d9b36a;
   --warn-soft: #251f12;
+  --listen: #82a8f2;
+  --listen-soft: #141d30;
+  --cards: #5cc2b3;
+  --cards-soft: #10231f;
 }
 
 @theme inline {
@@ -33,6 +62,10 @@
   --color-bad-soft: var(--bad-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
+  --color-listen: var(--listen);
+  --color-listen-soft: var(--listen-soft);
+  --color-cards: var(--cards);
+  --color-cards-soft: var(--cards-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

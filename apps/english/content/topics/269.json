@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Where and when, in one sentence",
+    "A problem or surprise, then how it turned out",
+    "How you felt, then ask about their best trip"
+  ],
+  "phrases": [
+    {
+      "phrase": "the best trip I've ever had was",
+      "meaning": "opens a travel story"
+    },
+    {
+      "phrase": "we decided to",
+      "meaning": "starts the action"
+    },
+    {
+      "phrase": "on the way",
+      "meaning": "moves the story along"
+    },
+    {
+      "phrase": "the funny thing is",
+      "meaning": "introduces the surprise"
+    },
+    {
+      "phrase": "it turned out",
+      "meaning": "reveals what really happened"
+    },
+    {
+      "phrase": "in the end",
+      "meaning": "introduces the ending"
+    },
+    {
+      "phrase": "I'd love to go back",
+      "meaning": "a warm way to finish"
+    },
+    {
+      "phrase": "where's the best place you've been?",
+      "meaning": "hands the turn back"
+    }
+  ],
+  "learn": {
+    "explain": "A travel story is the first real story most people tell on a language app, and stories need a shape. The simplest shape has four parts: set the scene, a problem or surprise, how it turned out, and how you felt. Without the problem, it is a list: we went, we saw, we ate. With it, your partner wants to know what happened next. Tell it in the past simple, and watch the -ed endings, which Vietnamese speakers often drop. Use time words like then, on the way and in the end to keep it moving. Fill the blanks with your own real trip: a true story is easier to tell and sounds much more alive.",
+    "points": [
+      "It has a problem or surprise in the middle, not just a list.",
+      "It uses the past simple with clear -ed endings.",
+      "It ends with a feeling and a question about their travels."
+    ],
+    "mistakes": [
+      "Listing places and food with no story.",
+      "Switching between past and present: \"we go there and it was\".",
+      "Telling every detail of the trip instead of picking one moment."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Scene",
+      "starter": "The best trip I've ever had was to…"
+    },
+    {
+      "step": "Problem",
+      "starter": "The funny thing is…"
+    },
+    {
+      "step": "Turn",
+      "starter": "But then it turned out…"
+    },
+    {
+      "step": "Feeling + ask",
+      "starter": "In the end… Where's the best place you've been?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "Last year I go to [the place].",
+      "strong": "Last year I went to [the place].",
+      "why": "A past event needs the past simple: \"went\"."
+    },
+    {
+      "weak": "It was very beautiful.",
+      "strong": "It turned out [what you saw, as a picture].",
+      "why": "Show the picture instead of saying \"beautiful\"."
+    },
+    {
+      "weak": "We arrive very early.",
+      "strong": "We arrived at [a real time].",
+      "why": "Say the -ed ending clearly, and give a real time."
+    },
+    {
+      "weak": "Then we go home.",
+      "strong": "In the end, we were [how you felt], but it was the best weekend in years.",
+      "why": "End with a feeling, not just the journey home."
+    },
+    {
+      "weak": "Do you like travel?",
+      "strong": "Where's the best place you've ever been?",
+      "why": "A superlative question invites a story."
+    }
+  ],
+  "model": "The best trip I've ever had was to [the place], [where it is, in one short phrase]. [Who you went with] and I decided to go [when, and for how long], so we [how you travelled]. On the way, [one thing that happened on the way]. The funny thing is, when we arrived, [the problem or surprise]. We were [how you felt about it]. But then [what changed], and it turned out [the good surprise: describe what you saw, like a picture]. We spent the day [what you did], and [one small moment you still remember]. In the end, we were [how you felt at the end], but it was [why it was worth it]. I'd love to go back [when, or with whom]. Where's the best place you've been?",
+  "short": "The best trip I've ever had was to [the place], [where it is]. We [how you travelled], and the funny thing is, [the problem or surprise]. Then it turned out [the good surprise]. In the end, [how you felt]. I'd love to go back. Where's the best place you've been?",
+  "followUps": [
+    {
+      "q": "How did you get there?",
+      "answer": "We [how you travelled]. [One detail about the journey: comfortable, long, funny?] The funny thing is, [a small surprise on the way]. Have you ever taken a night bus or train?"
+    },
+    {
+      "q": "Is it worth visiting for a foreigner?",
+      "answer": "[Your honest answer], but go with the right plan. [One tip: what to skip, what to do.] The best time is [when]. [One practical warning, like the weather.] Do you prefer mountains or beaches?"
+    },
+    {
+      "q": "What's the worst trip you've had?",
+      "answer": "Probably [a trip that went wrong]. We had planned [the plan], but [what went wrong]. To be honest, [how you feel about it now]. What's the worst trip you've had?"
+    }
+  ],
+  "selfCheck": [
+    "Did my story have a problem or surprise?",
+    "Did I keep the past tense with clear -ed endings?",
+    "Did I end with how I felt?",
+    "Did I ask about their best trip?"
+  ],
+  "askBack": [
+    "Where's the best place you've ever been?",
+    "Do you prefer mountains or beaches?",
+    "Have you ever been to Asia?",
+    "What's the worst trip you've had?",
+    "Where do you want to go next?"
+  ]
+}

@@ -52,7 +52,7 @@ export function roundPlan(type: TopicType, kind: SessionKind): Round[] {
     ];
   return [
     { round: 1, seconds: 120, label: "Round 1 · Cold", audience: "cold, no notes" },
-    { round: 2, seconds: 90, label: "Round 2 · Pattern", audience: type === "BQ" ? "STAR, with your story" : "use the answer pattern" },
+    { round: 2, seconds: 90, label: "Round 2 · Pattern", audience: type === "BQ" ? "STAR, with your story" : type === "SO" ? "answer, add a detail, then ask back" : "use the answer pattern" },
     { round: 3, seconds: 60, label: "Round 3 · Tight", audience: "the tight version — then answer the follow-up" },
   ];
 }

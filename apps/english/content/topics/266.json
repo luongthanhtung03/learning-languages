@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Your job title, then what it means in one plain sentence",
+    "One analogy and one real example from your work",
+    "What you enjoy, the hard part, then ask about their job"
+  ],
+  "phrases": [
+    {
+      "phrase": "basically",
+      "meaning": "introduces the simple version"
+    },
+    {
+      "phrase": "think of it like",
+      "meaning": "introduces an analogy"
+    },
+    {
+      "phrase": "the part you don't see",
+      "meaning": "the hidden side of an app"
+    },
+    {
+      "phrase": "for example",
+      "meaning": "introduces a concrete example"
+    },
+    {
+      "phrase": "what I enjoy most is",
+      "meaning": "shares the best part of your job"
+    },
+    {
+      "phrase": "the hard part is",
+      "meaning": "shares the difficult part honestly"
+    },
+    {
+      "phrase": "it's never boring",
+      "meaning": "a positive way to finish"
+    },
+    {
+      "phrase": "what do you do?",
+      "meaning": "asks about their job"
+    }
+  ],
+  "learn": {
+    "explain": "\"So what do you do?\" is easy for a doctor or a teacher, but hard for an engineer, because the honest answer is full of jargon. If you say \"I build APIs and microservices\", most people nod and change the subject. The fix is an analogy: compare your work to something everyone knows, like a restaurant kitchen. Then give one real, concrete example, so it doesn't sound vague. Feelings make it human: what you enjoy and what's hard. You've practised explaining tech in the work blocks; this is the relaxed, social version. Keep it short, and ask about their job. People enjoy talking about work when someone is genuinely curious.",
+    "points": [
+      "It uses one everyday analogy instead of technical words.",
+      "It gives one concrete example from real work.",
+      "It says how the job feels, then asks about theirs."
+    ],
+    "mistakes": [
+      "Using words like API, database or microservices with a non-tech person.",
+      "Saying only \"I'm in IT\", which ends the topic.",
+      "Explaining for two minutes without checking they're interested."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Title",
+      "starter": "I'm a backend engineer."
+    },
+    {
+      "step": "Plain meaning",
+      "starter": "Basically, I build the parts of apps that you don't see."
+    },
+    {
+      "step": "Analogy + example",
+      "starter": "Think of it like a restaurant kitchen. For example…"
+    },
+    {
+      "step": "Feeling + ask",
+      "starter": "What I enjoy most is… What do you do?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "I am working in IT.",
+      "strong": "I'm a software engineer. I build the parts of apps you don't see.",
+      "why": "\"IT\" is vague and ends the topic. A plain description invites questions."
+    },
+    {
+      "weak": "I develop backend APIs and microservices.",
+      "strong": "I write the code that runs behind the app, on the servers.",
+      "why": "Drop the jargon with non-tech people."
+    },
+    {
+      "weak": "My job is very hard.",
+      "strong": "The hard part is that people only notice me when something breaks.",
+      "why": "A specific reason is more interesting, and often funny."
+    },
+    {
+      "weak": "I like my job.",
+      "strong": "What I enjoy most is the detective part: finding out why something broke.",
+      "why": "\"What I enjoy most is…\" plus a picture sounds real."
+    },
+    {
+      "weak": "And you, what is your job?",
+      "strong": "What do you do? I'm always curious about other people's jobs.",
+      "why": "Saying why you ask makes the question warmer."
+    }
+  ],
+  "model": "So I'm a backend engineer. Basically, I build the parts of apps that you don't see. Think of it like a restaurant: the app on your phone is the dining room, with the nice menu and the tables. I work in the kitchen. When you tap a button to pay or send money, my code is the part you don't see that checks everything and makes sure the money goes to the right place. For example, I work on a payments product, so if my code is wrong, someone's money doesn't arrive, which is a bit stressful. What I enjoy most is [the part of the job you really enjoy]. The hard part is [the part you find hard]. But it's never boring, and I'm learning about cloud servers and security too. What do you do? I'm always curious about other people's jobs.",
+  "short": "I'm a backend engineer. Basically, I build the parts of apps that you don't see. Think of it like a restaurant: the app is the dining room, and I work in the kitchen, making sure your payments go to the right place. What I enjoy most is [the part you enjoy]. What do you do?",
+  "followUps": [
+    {
+      "q": "So can you fix my phone?",
+      "answer": "Ha, everyone asks me that! Honestly, not really. It's a bit like asking a chef to fix your oven. I work on software that runs on servers, not on phones themselves. But I can usually tell you what to search for. Do your friends ask you for help like that too?"
+    },
+    {
+      "q": "Do you think AI will take your job?",
+      "answer": "Good question, I think about it a lot. AI already writes a lot of code for me, so the job is changing. But someone still has to understand the problem, check the AI's work, and talk to people. I think engineers who use AI well will be fine. Is AI changing your work too?"
+    },
+    {
+      "q": "Is it stressful?",
+      "answer": "[Your honest answer.] Because I work on payments, if something breaks, real people's money is involved, so you want to fix it fast. [How a normal day feels.] What's the most stressful part of your job?"
+    }
+  ],
+  "selfCheck": [
+    "Did I avoid technical words?",
+    "Did I use one analogy and one real example?",
+    "Did I say what I enjoy or find hard?",
+    "Did I ask about their job?"
+  ],
+  "askBack": [
+    "What do you do?",
+    "What do you enjoy most about your job?",
+    "How did you get into that?",
+    "Is AI changing your work too?",
+    "Do you prefer working from home or the office?"
+  ]
+}

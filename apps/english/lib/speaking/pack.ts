@@ -22,6 +22,7 @@ export type TopicPack = {
   followUps: { q: string; answer: string }[];
   jargon: string[];
   selfCheck: string[];
+  askBack: string[]; // SO only: questions to hand the turn back to your partner
 };
 
 const DIR = path.join(process.cwd(), "content", "topics");
@@ -56,6 +57,7 @@ export function loadPack(no: number): TopicPack | null {
       followUps: arr<{ q: string; answer: string }>(p.followUps, (x) => !!x.q),
       jargon: arr<string>(p.jargon, (x) => typeof x === "string"),
       selfCheck: arr<string>(p.selfCheck, (x) => typeof x === "string"),
+      askBack: arr<string>(p.askBack, (x) => typeof x === "string"),
     };
   } catch {
     return null;

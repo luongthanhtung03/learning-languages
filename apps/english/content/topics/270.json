@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "React with real interest, then ask an open question",
+    "Connect their answer to Vietnam in one short sentence",
+    "Keep a few questions ready: daily life, food, surprises"
+  ],
+  "phrases": [
+    {
+      "phrase": "oh really? I didn't know that",
+      "meaning": "shows you're listening and interested"
+    },
+    {
+      "phrase": "what's it like",
+      "meaning": "asks for a description"
+    },
+    {
+      "phrase": "I've always wanted to",
+      "meaning": "shows interest in their country"
+    },
+    {
+      "phrase": "is it true that",
+      "meaning": "asks politely about something you heard"
+    },
+    {
+      "phrase": "that makes sense",
+      "meaning": "shows you understood their reason"
+    },
+    {
+      "phrase": "in Vietnam, it's actually",
+      "meaning": "adds a short comparison"
+    },
+    {
+      "phrase": "how do people there",
+      "meaning": "asks about local habits"
+    },
+    {
+      "phrase": "that's so interesting",
+      "meaning": "a warm reaction before the next question"
+    }
+  ],
+  "learn": {
+    "explain": "This topic is the other half of a conversation: your partner talks, and you keep them talking. Good listeners do three things. They react, so the other person knows they're interested: oh really, I didn't know that. They connect, adding one short sentence about their own country, so it's an exchange, not an interview. And they follow up, asking about something the person just said instead of jumping to a new topic. Have a few questions ready that work for any country: daily life, food, weekends, and what foreigners get wrong about it. People love correcting stereotypes. In this round, speak your side and imagine their answers in the pauses.",
+    "points": [
+      "It reacts to each answer before asking the next question.",
+      "It adds one short comparison with Vietnam.",
+      "It follows up on what the partner just said."
+    ],
+    "mistakes": [
+      "Firing questions one after another like an interview.",
+      "Asking about stereotypes in a way that sounds rude.",
+      "Turning every answer back to yourself."
+    ]
+  },
+  "framework": [
+    {
+      "step": "React",
+      "starter": "Oh really? I didn't know that."
+    },
+    {
+      "step": "Ask",
+      "starter": "What's it like where you live?"
+    },
+    {
+      "step": "Connect",
+      "starter": "In Vietnam, it's actually similar…"
+    },
+    {
+      "step": "Follow up",
+      "starter": "You said… How do people there usually…?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "Oh.",
+      "strong": "Oh really? I didn't know that.",
+      "why": "A real reaction shows you're listening and keeps them talking."
+    },
+    {
+      "weak": "Brazil is dangerous?",
+      "strong": "Is it true that some areas are dangerous, or is that exaggerated?",
+      "why": "\"Is it true that…\" and \"or is that exaggerated?\" make a sensitive question polite."
+    },
+    {
+      "weak": "What is your country culture?",
+      "strong": "What's something about your culture that surprises foreigners?",
+      "why": "\"Culture\" is too big. Ask for one specific thing."
+    },
+    {
+      "weak": "Next question: what food?",
+      "strong": "You mentioned family lunch. What do you usually eat?",
+      "why": "Following up on their words feels like a real conversation."
+    },
+    {
+      "weak": "In Vietnam we are also like that, and also, and also…",
+      "strong": "In Vietnam, it's actually similar. Anyway, tell me more about…",
+      "why": "Keep your part short and give the turn back."
+    }
+  ],
+  "model": "Oh, you're from Brazil? [Have you been, or would you like to go?] What's it like where you live? … Oh really? I didn't know that São Paulo was that big. In Vietnam, it's actually similar: Ho Chi Minh City feels huge, and everyone complains about the traffic. Is it true that people in Brazil eat dinner really late, like at nine or ten? … That makes sense, because it's so hot during the day. How do people there usually spend the weekend? With family, or with friends? … That's so interesting. Here, Sundays are often family time too, with a big lunch at the grandparents' house. And football, of course. Everyone in Vietnam knows Brazilian football. Do you play, or just watch? … Okay, I have to ask one more thing: what's one thing foreigners always get wrong about Brazil? I'm curious, because people often think Vietnam is only about the war, and it's really not.",
+  "short": "Oh, you're from Brazil? [Have you been, or would you like to go?] What's it like where you live? … Oh really? I didn't know that. In Vietnam, it's actually similar. How do people there usually spend the weekend? … That's so interesting. One more thing: what do foreigners always get wrong about Brazil? I'm curious.",
+  "followUps": [
+    {
+      "q": "And what about Vietnam? What do foreigners get wrong?",
+      "answer": "Good question! Many people think of Vietnam only as the war, but it's a very young country now: most people were born long after it. Others think it's hot everywhere, but the north has a real winter. It's a bit like thinking Brazil is only beaches. What did you imagine before talking to me?"
+    },
+    {
+      "q": "Have you ever been to my country?",
+      "answer": "[Yes or not yet], [one true detail]. If I went, where should I start? A big city, or somewhere more local?"
+    },
+    {
+      "q": "Why are you so curious about other countries?",
+      "answer": "Ha, I think it's the best part of this app. Every call is like a small trip without the plane ticket. And to be honest, asking questions helps me practise listening, because I have to understand the answer. What do you like about talking to people from other countries?"
+    }
+  ],
+  "selfCheck": [
+    "Did I react before every new question?",
+    "Did I connect at least once to Vietnam?",
+    "Did I follow up on something they said?",
+    "Did I avoid sounding like an interview?"
+  ],
+  "askBack": [
+    "What's it like where you live?",
+    "What do foreigners always get wrong about your country?",
+    "How do people there usually spend the weekend?",
+    "What's one place I should visit first?",
+    "Is it true that…, or is that a stereotype?"
+  ]
+}

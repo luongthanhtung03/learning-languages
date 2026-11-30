@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type TopicType = "EX" | "BQ" | "WS";
+export type TopicType = "EX" | "BQ" | "WS" | "SO";
 
 export type Topic = { no: number; type: TopicType; text: string; block: number };
 
@@ -43,7 +43,7 @@ export function loadTopics(): TopicBook {
       cur.target = clean(t[1]);
       continue;
     }
-    const q = line.match(/^(\d+)\.\s*\((EX|BQ|WS)\)\s*(.+)$/);
+    const q = line.match(/^(\d+)\.\s*\((EX|BQ|WS|SO)\)\s*(.+)$/);
     if (q && cur.no > 0) cur.topics.push({ no: Number(q[1]), type: q[2] as TopicType, text: q[3].trim(), block: cur.no });
   }
 

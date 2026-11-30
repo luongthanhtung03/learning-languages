@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "Two or three dishes, each described in one simple sentence",
+    "One personal favourite and a tip on where to eat",
+    "Ask about their food: an easy, endless topic"
+  ],
+  "phrases": [
+    {
+      "phrase": "you have to try",
+      "meaning": "a friendly, strong recommendation"
+    },
+    {
+      "phrase": "it's basically",
+      "meaning": "introduces a simple description"
+    },
+    {
+      "phrase": "if you like",
+      "meaning": "links a dish to what they enjoy"
+    },
+    {
+      "phrase": "it tastes",
+      "meaning": "describes flavour (it tastes sour, rich…)"
+    },
+    {
+      "phrase": "my personal favourite is",
+      "meaning": "shares your own pick"
+    },
+    {
+      "phrase": "don't be scared of",
+      "meaning": "encourages them to try something strange"
+    },
+    {
+      "phrase": "it goes really well with",
+      "meaning": "says two foods are good together"
+    },
+    {
+      "phrase": "what's your favourite",
+      "meaning": "starts the ask-back question"
+    }
+  ],
+  "learn": {
+    "explain": "Food is the safest topic in any conversation with a stranger. Everyone eats, everyone has opinions, and nobody gets offended. The challenge is description: dish names mean nothing to your partner, so after each name, say what it is in simple words, how it tastes, and when you eat it. Words like crunchy, sour, rich, fresh and spicy do most of the work. A personal favourite and a practical tip make you sound like a real person, not a menu. Then turn it around. Asking about their food almost always gets a long, happy answer, which gives you time to relax and listen.",
+    "points": [
+      "It explains each dish in one simple sentence after its name.",
+      "It uses taste words like crunchy, sour, rich or fresh.",
+      "It shares a personal favourite and asks about their food."
+    ],
+    "mistakes": [
+      "Listing ten dish names with no description.",
+      "Saying every dish is \"delicious\" instead of describing the taste.",
+      "Forgetting to ask about their food."
+    ]
+  },
+  "framework": [
+    {
+      "step": "Dish",
+      "starter": "You have to try phở. It's basically noodle soup with beef."
+    },
+    {
+      "step": "Taste",
+      "starter": "It tastes rich and fresh, with lots of herbs."
+    },
+    {
+      "step": "Favourite + tip",
+      "starter": "My personal favourite is [your dish]. The best places are the small ones."
+    },
+    {
+      "step": "Ask",
+      "starter": "What's your favourite food from your country?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "Phở is very delicious.",
+      "strong": "Phở is a rich beef noodle soup with fresh herbs on top.",
+      "why": "Describe the food. \"Delicious\" tells your partner nothing."
+    },
+    {
+      "weak": "You must eat bánh mì.",
+      "strong": "You have to try bánh mì if you visit.",
+      "why": "\"Have to\" sounds friendlier than \"must\" in casual talk."
+    },
+    {
+      "weak": "It is sweet and sour taste.",
+      "strong": "It tastes sweet and sour.",
+      "why": "Use \"it tastes + adjective\"."
+    },
+    {
+      "weak": "Fish sauce is smell bad.",
+      "strong": "Fish sauce smells strong, but it tastes great in food.",
+      "why": "\"Smell\" is the verb here, so no \"is\" before it."
+    },
+    {
+      "weak": "Do you like Vietnamese food?",
+      "strong": "What's the best food you've ever had while travelling?",
+      "why": "An open question gets a story, not a yes or no."
+    }
+  ],
+  "model": "Oh, you have to try Vietnamese food, it's the best part of the country! Most people start with phở, and that's a good choice. It's basically a noodle soup with beef or chicken, and we usually eat it for breakfast, not dinner. If you like grilled meat, try bún chả: small pieces of grilled pork in a sweet and sour sauce, with cold rice noodles and lots of herbs. Then there's bánh mì, our sandwich. It's a French baguette, but the inside is very Vietnamese: pâté, pork, pickled carrot and chilli. It tastes crunchy, salty and fresh at the same time. And don't be scared of fish sauce. It smells strong, but it goes really well with almost everything, and it's in almost every dish. My personal favourite is [your favourite dish], because [why]. One tip: the best food is usually at the small places with plastic stools, not the fancy restaurants. What's your favourite food from your country? I'm always looking for new things to try.",
+  "short": "You have to try phở first. It's basically noodle soup, and we eat it for breakfast. If you like grilled meat, try bún chả. My personal favourite is [your favourite dish], [what it is in one sentence]. And don't be scared of fish sauce: it goes really well with everything. What's your favourite food from your country?",
+  "followUps": [
+    {
+      "q": "Is Vietnamese food spicy?",
+      "answer": "Not as much as people think. Most dishes aren't spicy by themselves, but there's always fresh chilli or chilli sauce on the table, so you choose. It's a bit like salt and pepper in Europe. The centre, around Huế, is the spiciest. Do you like spicy food?"
+    },
+    {
+      "q": "Is it easy to be vegetarian in Vietnam?",
+      "answer": "Easier than you'd think. Many Buddhists eat vegetarian on certain days, so there are vegetarian restaurants everywhere, called chay. The tricky part is fish sauce, which hides in a lot of dishes, so it's worth asking. Are you vegetarian, or just curious?"
+    },
+    {
+      "q": "What's the strangest Vietnamese food?",
+      "answer": "Probably trứng vịt lộn, a duck egg with a baby duck inside. Even some Vietnamese people won't eat it. To be honest, I'd start with something easier, like snails cooked with lemongrass, which are really popular with young people. What's the strangest food you've tried?"
+    }
+  ],
+  "selfCheck": [
+    "Did I describe each dish after naming it?",
+    "Did I use at least two taste words?",
+    "Did I share a personal favourite?",
+    "Did I ask about their food?"
+  ],
+  "askBack": [
+    "What's your favourite food from your country?",
+    "What should I eat first if I visit?",
+    "Do you like spicy food?",
+    "What's the strangest food you've ever tried?",
+    "Do you cook at home much?"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "ideas": [
+    "The first thing a visitor notices",
+    "A day from morning to evening, with one detail each",
+    "One surprise, then ask about their daily life"
+  ],
+  "phrases": [
+    {
+      "phrase": "the first thing you notice is",
+      "meaning": "opens with a strong picture"
+    },
+    {
+      "phrase": "everyone rides",
+      "meaning": "describes a habit (note the -s)"
+    },
+    {
+      "phrase": "on a normal day",
+      "meaning": "introduces a routine"
+    },
+    {
+      "phrase": "it's normal to",
+      "meaning": "says a habit is common"
+    },
+    {
+      "phrase": "it can be a bit",
+      "meaning": "softens a negative point"
+    },
+    {
+      "phrase": "in the evening",
+      "meaning": "moves your story through the day"
+    },
+    {
+      "phrase": "you get used to it",
+      "meaning": "says you adapt over time"
+    },
+    {
+      "phrase": "what's a normal day like",
+      "meaning": "starts the ask-back question"
+    }
+  ],
+  "learn": {
+    "explain": "Describing daily life is about small, concrete pictures, not big statements. \"Vietnam is busy\" says little; \"people carry a whole fridge on a motorbike\" makes your partner laugh and ask questions. A simple time structure helps you keep going without getting lost: morning, work, lunch, evening. Add one detail at each stage. Include at least one thing that surprises foreigners, like the lunchtime nap at the office. This topic also trains the present simple for routines (people start early, everyone rides), which Vietnamese speakers often get wrong with he, she and everyone. Finish by asking about their normal day. Comparing routines is easy and fun.",
+    "points": [
+      "It follows a simple time order: morning, work, lunch, evening.",
+      "It uses concrete pictures instead of general words like busy.",
+      "It includes one surprise and asks about their day."
+    ],
+    "mistakes": [
+      "Forgetting the -s with everyone, he or she: \"everyone ride\".",
+      "Using only general words: busy, crowded, noisy.",
+      "Jumping around in time, which is hard to follow."
+    ]
+  },
+  "framework": [
+    {
+      "step": "First thing",
+      "starter": "The first thing you notice is the motorbikes."
+    },
+    {
+      "step": "Morning",
+      "starter": "On a normal day, people start early…"
+    },
+    {
+      "step": "Lunch + surprise",
+      "starter": "Many offices even take a short nap after lunch."
+    },
+    {
+      "step": "Evening + ask",
+      "starter": "In the evening… What's a normal day like where you live?"
+    }
+  ],
+  "betterWays": [
+    {
+      "weak": "Everyone ride motorbike.",
+      "strong": "Almost everyone rides a motorbike.",
+      "why": "\"Everyone\" takes -s, and \"motorbike\" needs \"a\"."
+    },
+    {
+      "weak": "Traffic is very busy.",
+      "strong": "In rush hour, the streets are packed with motorbikes.",
+      "why": "A picture beats \"very busy\"."
+    },
+    {
+      "weak": "We sleep at lunch.",
+      "strong": "In many offices, people take a short nap after lunch, right at their desk.",
+      "why": "\"Take a nap\" is the natural phrase, and the detail makes it funny."
+    },
+    {
+      "weak": "Vietnam is noisy but okay.",
+      "strong": "It's noisy, but you get used to it, and later you miss it.",
+      "why": "\"Get used to\" is a natural chunk for adapting to something."
+    },
+    {
+      "weak": "How is your country?",
+      "strong": "What's a normal day like where you live?",
+      "why": "A specific question is much easier to answer."
+    }
+  ],
+  "model": "The first thing you notice about daily life in Vietnam is the motorbikes. Almost everyone rides one, to work, to school, even to carry a fridge or a whole family. On a normal day, people start early. Around six in the morning the parks are full of people exercising, and the street food stalls are already busy. It's normal to eat breakfast on the street, on a small plastic stool, before work. Then rush hour starts, and the traffic can be a bit crazy, especially when it rains and everyone puts on a raincoat at the same time. Lunch is a real meal, and in many offices people even take a short nap after lunch, right at their desk. In the evening, people go back out: they eat with friends, drink iced tea on the pavement, or sit in cafés. The city is noisy all day, but you get used to it, and later you miss it when it's quiet. What's a normal day like where you live?",
+  "short": "The first thing you notice is the motorbikes: almost everyone rides one. People start early, eat breakfast on the street, and in many offices people even take a short nap after lunch. In the evening, everyone goes back out to eat and sit on the pavement. It can be a bit noisy, but you get used to it. What's a normal day like where you live?",
+  "followUps": [
+    {
+      "q": "Do you ride a motorbike too?",
+      "answer": "[Yes or no], [how you get around, and why]. Most people ride one, because you can go through small streets where cars can't. The downside is the rain and the pollution. How do you usually get around?"
+    },
+    {
+      "q": "Isn't it strange to nap at your desk?",
+      "answer": "Ha, it looks strange to foreigners, but it's normal here. After lunch, people put their heads down or use a small folding bed, and the office goes quiet for about thirty minutes. [Do you nap at work? Say how it feels.] Is napping at work normal in your country?"
+    },
+    {
+      "q": "What time do people start work?",
+      "answer": "Usually around eight, but the day starts much earlier. Many people exercise at six or eat breakfast on the street first. Shops and street food stay open late too, so the day is long. It's a bit like the city never really sleeps. What time does your day start?"
+    }
+  ],
+  "selfCheck": [
+    "Did I follow a simple time order?",
+    "Did I use -s with everyone, he and she?",
+    "Did I give at least one surprising detail?",
+    "Did I ask about their normal day?"
+  ],
+  "askBack": [
+    "What's a normal day like where you live?",
+    "How do you usually get around?",
+    "Is napping at work normal in your country?",
+    "What time does your day usually start?",
+    "Is your city quiet or noisy?"
+  ]
+}
