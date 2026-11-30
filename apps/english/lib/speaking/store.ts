@@ -14,10 +14,10 @@ export type Settings = {
   review_cap: number; // flashcards per daily review session
   goal_listening_hours: number; // hours-to-C1 split; ~400 h total from B1 (Cambridge guided learning hours)
   goal_speaking_hours: number;
-  listening_level: number; // rung on the listening ladder (content/sources.json); 2 = BBC 6 Minute English
+  listening_level: number; // rung on the listening ladder (content/sources.json); 1 = BBC 6 Minute English
 };
 
-const DEFAULTS: Settings = { start_date: null, prep_seconds: 30, research_minutes: 5, review_cap: 15, goal_listening_hours: 150, goal_speaking_hours: 250, listening_level: 2 };
+const DEFAULTS: Settings = { start_date: null, prep_seconds: 30, research_minutes: 5, review_cap: 15, goal_listening_hours: 150, goal_speaking_hours: 250, listening_level: 1 };
 
 export function getSettings(): Settings {
   const rows = db().prepare("SELECT key, value FROM settings").all() as { key: string; value: string }[];

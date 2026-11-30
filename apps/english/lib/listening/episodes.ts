@@ -2,7 +2,7 @@ import { fetchEpisodeDetail, fetchEpisodeList } from "./bbc";
 import { getCachedDetail, getEpisodeRows, getEpisodeSummary, listFetchedAt, saveDetail, saveEpisodeList } from "../db";
 import type { EpisodeDetail } from "../types";
 import { feedDetail, refreshFeeds } from "./feeds";
-import { isFeedEpisode } from "./sources";
+import { isFeedEpisode, sourceOf } from "./sources";
 
 const LIST_TTL_MS = 12 * 60 * 60 * 1000; // new episodes come out weekly; refresh twice a day
 
@@ -19,7 +19,8 @@ export async function listEpisodes(refresh = false) {
       warning = `BBC 6 Minute English: ${(e as Error).message}`;
     }
   }
-  return { episodes: getEpisodeRows(), fetchedAt: listFetchedAt(), warning };
+  // a source removed from the ladder drops out of the list; its history stays in the database
+  return { episodes: getEpisodeRows().filter((e) => sourceOf(e.id)), fetchedAt: listFetchedAt(), warning };
 }
 
 export async function getEpisode(id: string, refresh = false): Promise<EpisodeDetail> {

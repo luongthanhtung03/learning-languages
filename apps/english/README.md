@@ -102,13 +102,12 @@ The levels live in [`content/sources.json`](content/sources.json):
 
 | Level | Source | Why it's this level |
 |---|---|---|
-| 1 | VOA Learning English (archive) | Slow, limited vocabulary, American |
-| 2 | BBC 6 Minute English | Scripted chat, vocabulary explained, British |
-| 3 | TED Talks Daily | Natural speed, real vocabulary, speakers from everywhere |
-| 4 | BBC Global News Podcast | Full-speed news, many accents and phone lines |
-| 5 | Software Engineering Daily | Unscripted technical conversations |
+| 1 | BBC 6 Minute English | Scripted chat, vocabulary explained, British |
+| 2 | TED Talks Daily | Natural speed, real vocabulary, speakers from everywhere |
+| 3 | BBC Global News Podcast | Full-speed news, many accents and phone lines |
+| 4 | Software Engineering Daily | Unscripted technical conversations |
 
-Levels 1 and 3–5 are podcast RSS feeds: the app fetches the newest 60 episodes per source (twice a day at most), downloads an episode's audio when you open it, and Whisper writes the transcript and sentence timings in one pass (`scripts/ingest.py`). Long shows keep only the first 10–12 minutes. Audio stays in `data/`; nothing is committed. Personal study use only.
+Levels 2–4 are podcast RSS feeds: the app fetches the newest 60 episodes per source (twice a day at most), downloads an episode's audio when you open it, and Whisper writes the transcript and sentence timings in one pass (`scripts/ingest.py`). Long shows keep only the first 10–12 minutes. Audio stays in `data/`; nothing is committed. Personal study use only.
 
 ### Keyboard shortcuts (listening)
 
