@@ -1,0 +1,105 @@
+{
+  "credit": "Native audio: audio-cmn (github.com/hugolpz/audio-cmn), CC-BY-SA. Syllables by Chen Wang, words by Yue Tan.",
+  "groups": [
+    {
+      "id": "four-tones",
+      "title": "The 4 tones",
+      "note": "One syllable, four tones. T1 high and flat, T2 rises, T3 low (dips when alone), T4 a sharp drop.",
+      "items": [
+        { "text": "wū", "pinyin": "wū", "tones": [1], "audio": "syllabs/cmn-wu1.mp3" },
+        { "text": "wú", "pinyin": "wú", "tones": [2], "audio": "syllabs/cmn-wu2.mp3" },
+        { "text": "wǔ", "pinyin": "wǔ", "tones": [3], "audio": "syllabs/cmn-wu3.mp3" },
+        { "text": "wù", "pinyin": "wù", "tones": [4], "audio": "syllabs/cmn-wu4.mp3" },
+        { "text": "yī", "pinyin": "yī", "tones": [1], "audio": "syllabs/cmn-yi1.mp3" },
+        { "text": "yí", "pinyin": "yí", "tones": [2], "audio": "syllabs/cmn-yi2.mp3" },
+        { "text": "yǐ", "pinyin": "yǐ", "tones": [3], "audio": "syllabs/cmn-yi3.mp3" },
+        { "text": "yì", "pinyin": "yì", "tones": [4], "audio": "syllabs/cmn-yi4.mp3" },
+        { "text": "bāo", "pinyin": "bāo", "tones": [1], "audio": "syllabs/cmn-bao1.mp3" },
+        { "text": "báo", "pinyin": "báo", "tones": [2], "audio": "syllabs/cmn-bao2.mp3" },
+        { "text": "bǎo", "pinyin": "bǎo", "tones": [3], "audio": "syllabs/cmn-bao3.mp3" },
+        { "text": "bào", "pinyin": "bào", "tones": [4], "audio": "syllabs/cmn-bao4.mp3" },
+        { "text": "yīng", "pinyin": "yīng", "tones": [1], "audio": "syllabs/cmn-ying1.mp3" },
+        { "text": "yíng", "pinyin": "yíng", "tones": [2], "audio": "syllabs/cmn-ying2.mp3" },
+        { "text": "yǐng", "pinyin": "yǐng", "tones": [3], "audio": "syllabs/cmn-ying3.mp3" },
+        { "text": "yìng", "pinyin": "yìng", "tones": [4], "audio": "syllabs/cmn-ying4.mp3" }
+      ]
+    },
+    {
+      "id": "initials",
+      "title": "z / zh / j",
+      "note": "Flat tongue (z c s), tongue curled back (zh ch sh), tongue low behind the teeth with a smile (j q x). Don't use Vietnamese tr / ch / s.",
+      "items": [
+        { "text": "zī", "pinyin": "zī", "tones": [1], "audio": "syllabs/cmn-zi1.mp3" },
+        { "text": "zhī", "pinyin": "zhī", "tones": [1], "audio": "syllabs/cmn-zhi1.mp3" },
+        { "text": "jī", "pinyin": "jī", "tones": [1], "audio": "syllabs/cmn-ji1.mp3" },
+        { "text": "cī", "pinyin": "cī", "tones": [1], "audio": "syllabs/cmn-ci1.mp3" },
+        { "text": "chī", "pinyin": "chī", "tones": [1], "audio": "syllabs/cmn-chi1.mp3" },
+        { "text": "qī", "pinyin": "qī", "tones": [1], "audio": "syllabs/cmn-qi1.mp3" },
+        { "text": "sī", "pinyin": "sī", "tones": [1], "audio": "syllabs/cmn-si1.mp3" },
+        { "text": "shī", "pinyin": "shī", "tones": [1], "audio": "syllabs/cmn-shi1.mp3" },
+        { "text": "xī", "pinyin": "xī", "tones": [1], "audio": "syllabs/cmn-xi1.mp3" }
+      ]
+    },
+    {
+      "id": "finals",
+      "title": "-n / -ng and ü",
+      "note": "-n: tongue tip touches behind the top teeth. -ng: back of the tongue, mouth stays open. ü: say 'ee' with rounded lips.",
+      "items": [
+        { "text": "bān", "pinyin": "bān", "tones": [1], "audio": "syllabs/cmn-ban1.mp3" },
+        { "text": "bāng", "pinyin": "bāng", "tones": [1], "audio": "syllabs/cmn-bang1.mp3" },
+        { "text": "fēn", "pinyin": "fēn", "tones": [1], "audio": "syllabs/cmn-fen1.mp3" },
+        { "text": "fēng", "pinyin": "fēng", "tones": [1], "audio": "syllabs/cmn-feng1.mp3" },
+        { "text": "xīn", "pinyin": "xīn", "tones": [1], "audio": "syllabs/cmn-xin1.mp3" },
+        { "text": "xīng", "pinyin": "xīng", "tones": [1], "audio": "syllabs/cmn-xing1.mp3" },
+        { "text": "nǔ", "pinyin": "nǔ", "tones": [3], "audio": "syllabs/cmn-nu3.mp3" },
+        { "text": "nǚ", "pinyin": "nǚ", "tones": [3], "audio": "syllabs/cmn-nv3.mp3" },
+        { "text": "lù", "pinyin": "lù", "tones": [4], "audio": "syllabs/cmn-lu4.mp3" },
+        { "text": "lǜ", "pinyin": "lǜ", "tones": [4], "audio": "syllabs/cmn-lv4.mp3" }
+      ]
+    },
+    {
+      "id": "tone-pairs",
+      "title": "20 tone pairs",
+      "note": "Real words. Rows = first tone, columns = second tone (0 = neutral, short and light). T3 before another tone is just low; it doesn't rise.",
+      "items": [
+        { "text": "飞机", "pinyin": "fēijī", "tones": [1, 1], "audio": "hsk/cmn-飞机.mp3" },
+        { "text": "欢迎", "pinyin": "huānyíng", "tones": [1, 2], "audio": "hsk/cmn-欢迎.mp3" },
+        { "text": "铅笔", "pinyin": "qiānbǐ", "tones": [1, 3], "audio": "hsk/cmn-铅笔.mp3" },
+        { "text": "音乐", "pinyin": "yīnyuè", "tones": [1, 4], "audio": "hsk/cmn-音乐.mp3" },
+        { "text": "妈妈", "pinyin": "māma", "tones": [1, 0], "audio": "hsk/cmn-妈妈.mp3" },
+        { "text": "明天", "pinyin": "míngtiān", "tones": [2, 1], "audio": "hsk/cmn-明天.mp3" },
+        { "text": "学习", "pinyin": "xuéxí", "tones": [2, 2], "audio": "hsk/cmn-学习.mp3" },
+        { "text": "苹果", "pinyin": "píngguǒ", "tones": [2, 3], "audio": "hsk/cmn-苹果.mp3" },
+        { "text": "学校", "pinyin": "xuéxiào", "tones": [2, 4], "audio": "hsk/cmn-学校.mp3" },
+        { "text": "朋友", "pinyin": "péngyou", "tones": [2, 0], "audio": "hsk/cmn-朋友.mp3" },
+        { "text": "老师", "pinyin": "lǎoshī", "tones": [3, 1], "audio": "hsk/cmn-老师.mp3" },
+        { "text": "美国", "pinyin": "Měiguó", "tones": [3, 2], "audio": "hsk/cmn-美国.mp3" },
+        { "text": "可以", "pinyin": "kěyǐ", "tones": [2, 3], "said": "written 3+3, said 2+3", "audio": "hsk/cmn-可以.mp3" },
+        { "text": "可是", "pinyin": "kěshì", "tones": [3, 4], "audio": "hsk/cmn-可是.mp3" },
+        { "text": "姐姐", "pinyin": "jiějie", "tones": [3, 0], "audio": "hsk/cmn-姐姐.mp3" },
+        { "text": "汽车", "pinyin": "qìchē", "tones": [4, 1], "audio": "hsk/cmn-汽车.mp3" },
+        { "text": "问题", "pinyin": "wèntí", "tones": [4, 2], "audio": "hsk/cmn-问题.mp3" },
+        { "text": "电脑", "pinyin": "diànnǎo", "tones": [4, 3], "audio": "hsk/cmn-电脑.mp3" },
+        { "text": "电话", "pinyin": "diànhuà", "tones": [4, 4], "audio": "hsk/cmn-电话.mp3" },
+        { "text": "谢谢", "pinyin": "xièxie", "tones": [4, 0], "audio": "hsk/cmn-谢谢.mp3" }
+      ]
+    },
+    {
+      "id": "sandhi",
+      "title": "Tone changes (sandhi)",
+      "note": "Two T3 in a row: the first becomes T2. 不 bù becomes bú before a T4.",
+      "items": [
+        { "text": "可以", "pinyin": "kěyǐ", "tones": [2, 3], "said": "said kéyǐ", "audio": "hsk/cmn-可以.mp3" },
+        { "text": "水果", "pinyin": "shuǐguǒ", "tones": [2, 3], "said": "said shuíguǒ", "audio": "hsk/cmn-水果.mp3" },
+        { "text": "手表", "pinyin": "shǒubiǎo", "tones": [2, 3], "said": "said shóubiǎo", "audio": "hsk/cmn-手表.mp3" },
+        { "text": "洗澡", "pinyin": "xǐzǎo", "tones": [2, 3], "said": "said xízǎo", "audio": "hsk/cmn-洗澡.mp3" },
+        { "text": "不", "pinyin": "bù", "tones": [4], "said": "alone: T4", "audio": "syllabs/cmn-bu4.mp3" },
+        { "text": "不是", "pinyin": "búshì", "tones": [2, 4], "said": "bú before T4", "audio": "hsk/cmn-不是.mp3" },
+        { "text": "不对", "pinyin": "búduì", "tones": [2, 4], "said": "bú before T4", "audio": "hsk/cmn-不对.mp3" },
+        { "text": "不要", "pinyin": "búyào", "tones": [2, 4], "said": "bú before T4", "audio": "hsk/cmn-不要.mp3" },
+        { "text": "不用", "pinyin": "búyòng", "tones": [2, 4], "said": "bú before T4", "audio": "hsk/cmn-不用.mp3" },
+        { "text": "不错", "pinyin": "búcuò", "tones": [2, 4], "said": "bú before T4", "audio": "hsk/cmn-不错.mp3" }
+      ]
+    }
+  ]
+}
