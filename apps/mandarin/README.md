@@ -29,7 +29,7 @@ npm run dev            # http://localhost:3001 (the English app uses 3000)
 
 | Page | What |
 |---|---|
-| `/` | **Today:** Block A and B items for today (by start date, phase and weekday), tick them off, "tired today" (Block A only), minutes studied vs 2h30. **Begin** opens the focus room. Change the start date at the bottom |
+| `/` | **Today:** first run asks for your start date (never guessed). Then: Block A and B items for today (by start date, phase and progress), tick them off, "tired today" (Block A only), minutes studied vs 2h30. **Begin** opens the focus room. Change the start date at the bottom |
 | `/focus` | Fullscreen, only today's items. In-app items open inside; outside items (ear time, flashcards, tutor) get a countdown that keeps running when you leave fullscreen. Leaving fullscreen pauses the rest. Hold "hold to leave" 5 s to quit early |
 | `/lessons` | Lessons with status (passed / current) and steps done |
 | `/lessons/<id>?s=<1–7>` | S1–S6 checklists from the study plan, a session timer, and the exit test (7). **Pass** needs the 3 required checks; then Today moves to the next lesson (from tomorrow) |

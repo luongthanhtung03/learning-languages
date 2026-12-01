@@ -21,7 +21,7 @@ export type StudyTime = {
   studyDayAverage: number | null; // average over finished Monday–Saturday days since your start date; null if none yet
 };
 
-export function getStudyTime(startDate: string, at = new Date()): StudyTime {
+export function getStudyTime(startDate: string | null, at = new Date()): StudyTime {
   const rows = new Map((db().prepare("SELECT day, seconds FROM study_time").all() as { day: string; seconds: number }[]).map((r) => [r.day, r.seconds]));
   const daysAgo = (n: number) => new Date(at.getFullYear(), at.getMonth(), at.getDate() - n);
   const days = Array.from({ length: DAYS }, (_, i) => {
@@ -29,7 +29,7 @@ export function getStudyTime(startDate: string, at = new Date()): StudyTime {
     return { day: localDay(d), seconds: rows.get(localDay(d)) ?? 0, sunday: d.getDay() === 0 };
   });
   const weekStart = localDay(daysAgo((at.getDay() + 6) % 7)); // Monday
-  const studyDays = days.filter((d) => !d.sunday && d.day >= startDate && d.day < localDay(at));
+  const studyDays = startDate ? days.filter((d) => !d.sunday && d.day >= startDate && d.day < localDay(at)) : [];
   return {
     today: rows.get(localDay(at)) ?? 0,
     week: [...rows].filter(([day]) => day >= weekStart && day <= localDay(at)).reduce((s, [, v]) => s + v, 0),

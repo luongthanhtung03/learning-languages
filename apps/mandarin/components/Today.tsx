@@ -17,6 +17,7 @@ const BLOCK_NOTE: Record<Block, string> = {
 const fmtDay = (day: string, opts: Intl.DateTimeFormatOptions) => new Date(`${day}T00:00:00`).toLocaleDateString(undefined, opts);
 
 function headline(p: TodayPlan) {
+  if (p.status === "unset" || !p.startDate) return { title: "When do you start?", sub: "Pick your first study day. Phase 0 (2 weeks of sound) begins that day." };
   if (p.status === "before") return { title: "Not started yet", sub: `Phase 0 starts ${fmtDay(p.startDate, { weekday: "long", day: "numeric", month: "long" })}.` };
   if (p.status === "off") return { title: "Sunday: rest", sub: "Nothing planned. Sleep is part of the plan: sounds settle overnight." };
   if (p.status === "phase0") return { title: "Today", sub: `Phase 0 · sound only · day ${p.phase0Day} of ${PHASE0_DAYS}` };
@@ -76,6 +77,8 @@ export function Today() {
 
         {error && <p className="text-sm text-bad">{error}</p>}
 
+        {!plan.startDate && <StartPicker onSave={(date) => change({ action: "start", date })} />}
+
         {blocks.map(({ block, items }) => (
           <section key={block}>
             <h2 className="text-xs font-medium uppercase tracking-wider text-muted">{BLOCK_NOTE[block]}</h2>
@@ -100,13 +103,14 @@ export function Today() {
               Tired today: Block A only, plus 10 min out loud
             </label>
           )}
+          {plan.startDate && (
           <span className="ml-auto text-muted">
             Start:{" "}
             {editStart ? (
               // saved on Enter or when you click away, never while typing (a half-typed year is a valid-looking date)
               <input
                 type="date"
-                defaultValue={plan.startDate}
+                defaultValue={plan.startDate ?? undefined}
                 autoFocus
                 className="input inline w-auto py-0"
                 onBlur={(e) => {
@@ -124,9 +128,32 @@ export function Today() {
               </button>
             )}
           </span>
+          )}
         </footer>
       </div>
     </main>
+  );
+}
+
+/** First run: no start date yet. Nothing is saved until you press Save. */
+function StartPicker({ onSave }: { onSave: (date: string) => void }) {
+  const [date, setDate] = useState("");
+  const monday = date ? new Date(`${date}T00:00:00`).getDay() === 1 : true;
+  return (
+    <section className="card max-w-md p-6">
+      <label className="text-sm text-muted" htmlFor="start-date">
+        First study day
+      </label>
+      <div className="mt-2 flex items-center gap-3">
+        <input id="start-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="input w-auto" />
+        <button className="btn-primary" disabled={!date} onClick={() => onSave(date)}>
+          Save
+        </button>
+      </div>
+      <p className="mt-3 text-xs text-muted">
+        {monday ? "A Monday is easiest: Sunday is the rest day." : "Not a Monday: fine, but your first week will be shorter."} You can change it later.
+      </p>
+    </section>
   );
 }
 

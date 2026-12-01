@@ -78,7 +78,7 @@ Goal: one place that says what to do today, by the study plan, before the Msuton
 | 5 | Study time: active time + running timers, Today vs 2h30, 14-day chart | ✓ |
 
 Decisions:
-- **Default start date = next Monday** (7 Dec 2026), saved once, changeable on Today.
+- **No default start date.** Today asks "When do you start?" until you pick one (the first version guessed "next Monday" and was wrong: the real start is after Tết 2027, date to be decided).
 - **Outside work counts by timer, not by activity.** Ear time on YouTube and S1–S6 in the book happen away from the app; their timers keep running when you leave fullscreen.
 - **Exit check "recognize ~90% of characters" is not required** — the study plan says "fail = carry forward".
 - Lessons are placeholders (Bài 1–10) until the book's table of contents is known.

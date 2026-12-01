@@ -1,6 +1,6 @@
 import { db, now } from "./db";
 import { ALL_KEYS, type LessonDetail, type LessonSummary, REQUIRED_EXIT, SESSIONS, SESSION_KEYS, stepKey } from "./lesson-cycle";
-import { type PlanLesson, type TodayPlan, buildPlan, localDay, nextMonday } from "./plan";
+import { type PlanLesson, type TodayPlan, buildPlan, localDay, unsetPlan } from "./plan";
 
 import { BOOK, LESSONS, lessonById } from "./lesson-list";
 
@@ -14,13 +14,9 @@ function setSetting(key: string, value: string) {
   db().prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(key, value);
 }
 
-/** Your Phase 0 start. Until you pick one, the next Monday (saved the first time, so it doesn't move every week). */
-export function startDate(): string {
-  const saved = getSetting("start_date");
-  if (saved) return saved;
-  const d = nextMonday(new Date());
-  setSetting("start_date", d);
-  return d;
+/** Your Phase 0 start, or null until you pick one. Never guessed: only you know when you start. */
+export function startDate(): string | null {
+  return getSetting("start_date");
 }
 
 /** Must be a real date (no 2026-02-31) within a year of today: a half-typed year must never get saved. */
@@ -103,7 +99,9 @@ export function todayPlan(at = new Date()): TodayPlan {
   });
   const done = new Set((db().prepare("SELECT item_key FROM day_done WHERE day = ?").all(day) as { item_key: string }[]).map((r) => r.item_key));
   const tired = !!db().prepare("SELECT 1 FROM tired_days WHERE day = ?").get(day);
-  return buildPlan({ today: at, startDate: startDate(), lessons, tired, done });
+  const start = startDate();
+  if (!start) return unsetPlan(at, tired);
+  return buildPlan({ today: at, startDate: start, lessons, tired, done });
 }
 
 /**

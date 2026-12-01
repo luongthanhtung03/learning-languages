@@ -29,8 +29,8 @@ export type PlanLesson = { id: string; title: string; passed: boolean; completeS
 
 export type TodayPlan = {
   date: string; // YYYY-MM-DD, local
-  startDate: string;
-  status: "before" | "off" | "phase0" | "phase1";
+  startDate: string | null; // null until you pick one: the app never guesses it
+  status: "unset" | "before" | "off" | "phase0" | "phase1";
   studyDay: number | null; // 1-based count of Monday–Saturday days since the start
   phase0Day: number | null; // 1..12 in Phase 0
   lesson: (PlanLesson & { session: number }) | null; // Phase 1: current lesson and today's session: 1–6, or 7 = exit test
@@ -142,7 +142,12 @@ export function buildPlan({ today, startDate, lessons, tired, done }: PlanInput)
   };
 }
 
-/** The Monday on or after `from`: the default start date. */
+/** No start date yet: an empty plan that asks for one. */
+export function unsetPlan(today: Date, tired: boolean): TodayPlan {
+  return { date: localDay(today), startDate: null, status: "unset", tired, studyDay: null, phase0Day: null, lesson: null, items: [] };
+}
+
+/** The Monday on or after `from`. */
 export function nextMonday(from: Date) {
   const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
   while (d.getDay() !== 1) d.setDate(d.getDate() + 1);
