@@ -1,0 +1,13 @@
+{
+  "note": "A made-up beginner dialogue for building and testing the lesson-audio tools. Read by macOS voices (scripts/make-sample-lesson.ts). Not study material: replace with the book's audio.",
+  "lines": [
+    { "voice": "Tingting", "text": "你好！我叫王明。你叫什么名字？" },
+    { "voice": "Reed (Chinese (China mainland))", "text": "你好，我叫李华。认识你很高兴。" },
+    { "voice": "Tingting", "text": "我也很高兴。你是学生吗？" },
+    { "voice": "Reed (Chinese (China mainland))", "text": "不是，我是老师。你呢？" },
+    { "voice": "Tingting", "text": "我是学生。我学习汉语。" },
+    { "voice": "Reed (Chinese (China mainland))", "text": "汉语难吗？" },
+    { "voice": "Tingting", "text": "不太难。谢谢你！" },
+    { "voice": "Reed (Chinese (China mainland))", "text": "不客气。再见！" }
+  ]
+}

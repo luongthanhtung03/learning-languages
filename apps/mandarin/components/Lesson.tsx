@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
+import { SentenceList } from "./SentenceList";
 import { SessionTimer } from "./SessionTimer";
 import { EXIT, type LessonDetail, REQUIRED_EXIT, SESSIONS, exitKey, stepKey } from "@/lib/lesson-cycle";
 
@@ -41,6 +42,38 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
         {lesson.status === "current" && <span className="text-accent"> · current</span>}
       </p>
       <h1 className="mt-1 text-3xl font-semibold tracking-tight">{lesson.title}</h1>
+
+      {lesson.audio ? (
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
+          <span className="text-ok">Audio ✓</span>
+          <span>
+            {lesson.audio.original} · {Math.floor(lesson.audio.duration / 60)}:{String(Math.round(lesson.audio.duration % 60)).padStart(2, "0")}
+          </span>
+          <audio controls preload="metadata" src={`/api/lessons/${encodeURIComponent(id)}/audio`} className="h-8" />
+        </div>
+      ) : (
+        <p className="mt-4 text-sm text-muted">
+          No audio yet. Import it in the terminal: <code className="kbd">npm run import:lesson -- {id} &lt;file.mp3&gt;</code>
+        </p>
+      )}
+
+      {lesson.audio && (
+        // closed by default: S1 is blind listening ("book closed"), so the text shows only when you ask for it
+        <details className="mt-4">
+          <summary>
+            {lesson.sentences.length ? `Show the text (${lesson.sentences.length} sentences) · not before S1 is done` : "Sentences"}
+          </summary>
+          <div className="mt-3">
+            {lesson.sentences.length ? (
+              <SentenceList lessonId={id} sentences={lesson.sentences} onFix={(idx, text) => post({ action: "sentence", idx, text })} />
+            ) : (
+              <p className="text-sm text-muted">
+                Not split yet. In the terminal: <code className="kbd">npm run split:lesson -- {id}</code>
+              </p>
+            )}
+          </div>
+        </details>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-1.5">
         {SESSIONS.map((s) => {
@@ -84,7 +117,7 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
               </Check>
             ))}
           </ul>
-          <p className="mt-5 text-xs text-muted">No audio tools yet: use the book&apos;s audio in your player. Sentence-by-sentence shadowing comes once you have the book.</p>
+          <p className="mt-5 text-xs text-muted">Sentence-by-sentence tools (blind listening, shadowing) are coming next. For now, use the player above.</p>
         </section>
       ) : (
         <section className="card mt-6 p-6">

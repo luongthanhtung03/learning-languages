@@ -18,4 +18,6 @@ export const REQUIRED_EXIT = EXIT.checks.filter((c) => c.required).map((c) => ex
 
 export type LessonStatus = "passed" | "current" | "later";
 export type LessonSummary = { id: string; title: string; status: LessonStatus; passedAt: string | null; stepsDone: number; stepsTotal: number };
-export type LessonDetail = LessonSummary & { book: string; no: number; checks: string[] };
+export type LessonAudio = { file: string; original: string; duration: number; importedAt: string };
+export type Sentence = { idx: number; start: number; end: number; text: string; whisperText: string };
+export type LessonDetail = LessonSummary & { book: string; no: number; checks: string[]; audio: LessonAudio | null; sentences: Sentence[] };

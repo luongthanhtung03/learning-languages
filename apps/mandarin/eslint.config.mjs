@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the Python environment for Whisper (PyTorch ships its own JavaScript)
+    ".venv/**",
   ]),
 ]);
 

@@ -2,6 +2,7 @@ import { db, now } from "./db";
 import { ALL_KEYS, type LessonDetail, type LessonSummary, REQUIRED_EXIT, SESSIONS, SESSION_KEYS, stepKey } from "./lesson-cycle";
 import { type PlanLesson, type TodayPlan, buildPlan, localDay, unsetPlan } from "./plan";
 
+import { lessonAudio, lessonSentences } from "./lesson-audio";
 import { BOOK, LESSONS, lessonById } from "./lesson-list";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -77,7 +78,7 @@ export function lessonDetail(id: string): LessonDetail | null {
   const at = LESSONS.findIndex((l) => l.id === id);
   if (at < 0) return null;
   const summary = lessonList()[at];
-  return { ...summary, book: BOOK, no: at + 1, checks: lessonChecks(id).filter((k) => ALL_KEYS.has(k)) };
+  return { ...summary, book: BOOK, no: at + 1, checks: lessonChecks(id).filter((k) => ALL_KEYS.has(k)), audio: lessonAudio(id), sentences: lessonSentences(id) };
 }
 
 export function todayPlan(at = new Date()): TodayPlan {

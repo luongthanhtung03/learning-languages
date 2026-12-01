@@ -5,6 +5,7 @@ import path from "node:path";
 export const DATA_DIR = process.env.APP_DATA_DIR ?? path.join(process.cwd(), "data");
 export const NATIVE_DIR = path.join(DATA_DIR, "audio-cmn", "64k");
 export const RECORDINGS_DIR = path.join(DATA_DIR, "recordings");
+export const BOOKS_DIR = path.join(DATA_DIR, "books"); // lesson audio: data/books/<lesson id>/<file> (copyrighted: never committed)
 
 const globalForDb = globalThis as unknown as { __db?: DatabaseSync };
 
@@ -34,6 +35,15 @@ export function db(): DatabaseSync {
     -- ticks inside a lesson: session steps ("s1:listen-3x") and exit checks ("exit:handwrite")
     -- seconds you actually studied, per local day (see components/study-clock.ts)
     CREATE TABLE IF NOT EXISTS study_time (day TEXT PRIMARY KEY, seconds INTEGER NOT NULL);
+    -- a lesson's dialogue audio (scripts/import-lesson.ts)
+    CREATE TABLE IF NOT EXISTS lesson_audio (
+      lesson_id TEXT PRIMARY KEY, file TEXT NOT NULL, original TEXT NOT NULL, duration REAL NOT NULL, imported_at TEXT NOT NULL
+    );
+    -- the dialogue cut into sentences (scripts/split-lesson.ts); text is yours to fix, whisper_text is what Whisper heard
+    CREATE TABLE IF NOT EXISTS lesson_sentences (
+      lesson_id TEXT NOT NULL, idx INTEGER NOT NULL, start REAL NOT NULL, end REAL NOT NULL,
+      text TEXT NOT NULL, whisper_text TEXT NOT NULL, PRIMARY KEY (lesson_id, idx)
+    );
     CREATE TABLE IF NOT EXISTS lesson_checks (lesson_id TEXT NOT NULL, check_key TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (lesson_id, check_key));
   `);
   globalForDb.__db = d;
