@@ -1,5 +1,5 @@
 import { db, now } from "./db";
-import { ALL_KEYS, type LessonDetail, type LessonSummary, REQUIRED_EXIT, SESSIONS, SESSION_KEYS, stepKey } from "./lesson-cycle";
+import { ALL_KEYS, type LessonDetail, type LessonSummary, NOTE_KEYS, REQUIRED_EXIT, SESSIONS, SESSION_KEYS, stepKey } from "./lesson-cycle";
 import { type PlanLesson, type TodayPlan, buildPlan, localDay, unsetPlan } from "./plan";
 
 import { lessonAudio, lessonSentences } from "./lesson-audio";
@@ -74,11 +74,24 @@ export function lessonList(): LessonSummary[] {
   }));
 }
 
+function lessonNotes(id: string): Record<string, string> {
+  const rows = db().prepare("SELECT note_key, text FROM lesson_notes WHERE lesson_id = ?").all(id) as { note_key: string; text: string }[];
+  return Object.fromEntries(rows.map((r) => [r.note_key, r.text]));
+}
+
+export function setLessonNote(id: string, key: string, text: string) {
+  if (!lessonById(id)) throw new Error("Unknown lesson");
+  if (!(NOTE_KEYS as readonly string[]).includes(key)) throw new Error("Unknown note");
+  db()
+    .prepare("INSERT INTO lesson_notes (lesson_id, note_key, text, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(lesson_id, note_key) DO UPDATE SET text = excluded.text, updated_at = excluded.updated_at")
+    .run(id, key, text.slice(0, 4000), now());
+}
+
 export function lessonDetail(id: string): LessonDetail | null {
   const at = LESSONS.findIndex((l) => l.id === id);
   if (at < 0) return null;
   const summary = lessonList()[at];
-  return { ...summary, book: BOOK, no: at + 1, checks: lessonChecks(id).filter((k) => ALL_KEYS.has(k)), audio: lessonAudio(id), sentences: lessonSentences(id) };
+  return { ...summary, book: BOOK, no: at + 1, checks: lessonChecks(id).filter((k) => ALL_KEYS.has(k)), audio: lessonAudio(id), sentences: lessonSentences(id), notes: lessonNotes(id) };
 }
 
 export function todayPlan(at = new Date()): TodayPlan {

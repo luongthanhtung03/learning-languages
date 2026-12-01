@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
+import { S1Player } from "./S1Player";
 import { SentenceList } from "./SentenceList";
 import { SessionTimer } from "./SessionTimer";
 import { EXIT, type LessonDetail, REQUIRED_EXIT, SESSIONS, exitKey, stepKey } from "@/lib/lesson-cycle";
@@ -110,6 +111,16 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
           </div>
           <p className="mt-1 text-sm text-muted">{session.minutes} min, after 10 min of flashcards. Start the timer: book and notebook time counts as study time.</p>
           {session.note && <p className="mt-2 text-sm text-muted">{session.note}</p>}
+          {session.no === 1 && lesson.audio && (
+            <S1Player
+              lessonId={id}
+              duration={lesson.audio.duration}
+              checks={ticked}
+              note={lesson.notes.s1 ?? ""}
+              onTick={(key) => void post({ action: "check", key, done: true })}
+              onNote={(text) => void post({ action: "note", key: "s1", text })}
+            />
+          )}
           <ul className="mt-4 space-y-1">
             {session.steps.map((st) => (
               <Check key={st.id} done={ticked.has(stepKey(session.no, st.id))} onToggle={() => toggle(stepKey(session.no, st.id))}>

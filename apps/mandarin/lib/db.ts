@@ -44,6 +44,8 @@ export function db(): DatabaseSync {
       lesson_id TEXT NOT NULL, idx INTEGER NOT NULL, start REAL NOT NULL, end REAL NOT NULL,
       text TEXT NOT NULL, whisper_text TEXT NOT NULL, PRIMARY KEY (lesson_id, idx)
     );
+    -- your notes inside a lesson, e.g. "s1" = what you noticed in blind listening
+    CREATE TABLE IF NOT EXISTS lesson_notes (lesson_id TEXT NOT NULL, note_key TEXT NOT NULL, text TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (lesson_id, note_key));
     CREATE TABLE IF NOT EXISTS lesson_checks (lesson_id TEXT NOT NULL, check_key TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (lesson_id, check_key));
   `);
   globalForDb.__db = d;
