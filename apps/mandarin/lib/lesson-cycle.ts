@@ -19,8 +19,12 @@ export const REQUIRED_EXIT = EXIT.checks.filter((c) => c.required).map((c) => ex
 export type LessonStatus = "passed" | "current" | "later";
 export type LessonSummary = { id: string; title: string; status: LessonStatus; passedAt: string | null; stepsDone: number; stepsTotal: number };
 export type LessonAudio = { file: string; original: string; duration: number; importedAt: string };
+/** The lesson audio's address. The ?v= changes on every import, so the browser never plays a cached old file. */
+export const lessonAudioUrl = (lessonId: string, audio: LessonAudio) => `/api/lessons/${encodeURIComponent(lessonId)}/audio?v=${encodeURIComponent(audio.importedAt)}`;
 export type Sentence = { idx: number; start: number; end: number; text: string; whisperText: string };
 export const NOTE_KEYS = ["s1"] as const; // which notes a lesson can hold
+/** Your latest S4 recording of a sentence, and how many you made. */
+export type Shadow = { id: number; idx: number; note: string; createdAt: string; takes: number };
 export type LessonDetail = LessonSummary & {
   book: string;
   no: number;
@@ -28,4 +32,5 @@ export type LessonDetail = LessonSummary & {
   audio: LessonAudio | null;
   sentences: Sentence[];
   notes: Record<string, string>;
+  shadows: Shadow[];
 };

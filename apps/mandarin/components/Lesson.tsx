@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
 import { S1Player } from "./S1Player";
+import { S4Shadow } from "./S4Shadow";
 import { SentenceList } from "./SentenceList";
 import { SessionTimer } from "./SessionTimer";
-import { EXIT, type LessonDetail, REQUIRED_EXIT, SESSIONS, exitKey, stepKey } from "@/lib/lesson-cycle";
+import { EXIT, type LessonDetail, REQUIRED_EXIT, SESSIONS, exitKey, lessonAudioUrl, stepKey } from "@/lib/lesson-cycle";
 
 const EXIT_TAB = 7;
 
@@ -50,7 +51,7 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
           <span>
             {lesson.audio.original} · {Math.floor(lesson.audio.duration / 60)}:{String(Math.round(lesson.audio.duration % 60)).padStart(2, "0")}
           </span>
-          <audio controls preload="metadata" src={`/api/lessons/${encodeURIComponent(id)}/audio`} className="h-8" />
+          <audio controls preload="metadata" src={lessonAudioUrl(id, lesson.audio)} className="h-8" />
         </div>
       ) : (
         <p className="mt-4 text-sm text-muted">
@@ -58,15 +59,15 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
         </p>
       )}
 
-      {lesson.audio && (
-        // closed by default: S1 is blind listening ("book closed"), so the text shows only when you ask for it
+      {lesson.audio && tab !== 4 && (
+        // closed by default (and hidden during S4, where stage E and recording are text-free): S1 is blind listening ("book closed"), so the text shows only when you ask for it
         <details className="mt-4">
           <summary>
             {lesson.sentences.length ? `Show the text (${lesson.sentences.length} sentences) · not before S1 is done` : "Sentences"}
           </summary>
           <div className="mt-3">
             {lesson.sentences.length ? (
-              <SentenceList lessonId={id} sentences={lesson.sentences} onFix={(idx, text) => post({ action: "sentence", idx, text })} />
+              <SentenceList src={lessonAudioUrl(id, lesson.audio)} sentences={lesson.sentences} onFix={(idx, text) => post({ action: "sentence", idx, text })} />
             ) : (
               <p className="text-sm text-muted">
                 Not split yet. In the terminal: <code className="kbd">npm run split:lesson -- {id}</code>
@@ -111,9 +112,26 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
           </div>
           <p className="mt-1 text-sm text-muted">{session.minutes} min, after 10 min of flashcards. Start the timer: book and notebook time counts as study time.</p>
           {session.note && <p className="mt-2 text-sm text-muted">{session.note}</p>}
+          {session.no === 4 && lesson.audio && lesson.sentences.length === 0 && (
+            <p className="mt-4 text-sm text-muted">
+              Shadowing needs the sentences. In the terminal: <code className="kbd">npm run split:lesson -- {id}</code>
+            </p>
+          )}
+          {session.no === 4 && lesson.sentences.length > 0 && (
+            <S4Shadow
+              lessonId={id}
+              src={lessonAudioUrl(id, lesson.audio!)}
+              sentences={lesson.sentences}
+              shadows={lesson.shadows}
+              checks={ticked}
+              onTick={(key) => void post({ action: "check", key, done: true })}
+              onRecorded={() => void api<LessonDetail>(`/api/lessons/${encodeURIComponent(id)}`).then(setLesson, () => {})}
+            />
+          )}
           {session.no === 1 && lesson.audio && (
             <S1Player
               lessonId={id}
+              src={lessonAudioUrl(id, lesson.audio)}
               duration={lesson.audio.duration}
               checks={ticked}
               note={lesson.notes.s1 ?? ""}
@@ -128,7 +146,7 @@ export function Lesson({ id, initialSession }: { id: string; initialSession?: nu
               </Check>
             ))}
           </ul>
-          <p className="mt-5 text-xs text-muted">Sentence-by-sentence tools (blind listening, shadowing) are coming next. For now, use the player above.</p>
+          {!lesson.audio && <p className="mt-5 text-xs text-muted">Import this lesson&apos;s audio for the S1 player and S4 shadowing.</p>}
         </section>
       ) : (
         <section className="card mt-6 p-6">

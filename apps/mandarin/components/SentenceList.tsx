@@ -5,8 +5,8 @@ import type { Sentence } from "@/lib/lesson-cycle";
 import { useSegmentPlayer } from "./useSegmentPlayer";
 
 /** The lesson's sentences: play each one alone, and fix the text Whisper got wrong (the book is the truth). */
-export function SentenceList({ lessonId, sentences, onFix }: { lessonId: string; sentences: Sentence[]; onFix: (idx: number, text: string) => Promise<void> }) {
-  const { play, stop, playing } = useSegmentPlayer(`/api/lessons/${encodeURIComponent(lessonId)}/audio`);
+export function SentenceList({ src, sentences, onFix }: { src: string; sentences: Sentence[]; onFix: (idx: number, text: string) => Promise<void> }) {
+  const { play, stop, playing } = useSegmentPlayer(src);
   const [editing, setEditing] = useState<number | null>(null);
 
   return (

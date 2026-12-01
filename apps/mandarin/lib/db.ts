@@ -46,6 +46,12 @@ export function db(): DatabaseSync {
     );
     -- your notes inside a lesson, e.g. "s1" = what you noticed in blind listening
     CREATE TABLE IF NOT EXISTS lesson_notes (lesson_id TEXT NOT NULL, note_key TEXT NOT NULL, text TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY (lesson_id, note_key));
+    -- S4: your recording of one sentence (stage E) and the single worst thing you noticed
+    CREATE TABLE IF NOT EXISTS shadow_recordings (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, lesson_id TEXT NOT NULL, idx INTEGER NOT NULL,
+      file TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS shadow_lesson ON shadow_recordings(lesson_id, idx);
     CREATE TABLE IF NOT EXISTS lesson_checks (lesson_id TEXT NOT NULL, check_key TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (lesson_id, check_key));
   `);
   globalForDb.__db = d;

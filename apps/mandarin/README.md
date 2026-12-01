@@ -3,7 +3,7 @@
 A local web app for [chinese-self-study-plan.md](../../chinese-self-study-plan.md):
 - **Today + focus:** the day's 2h30 plan (Block A + B) by phase and weekday, in a fullscreen focus room, with study time against the goal.
 - **Phase 0, tone trainer:** hear a native speaker, record yourself, and see **your pitch line next to the native line**. Plus an ear quiz: hear a syllable, name its tone.
-- **Phase 1, lesson skeleton:** Msutong lessons with S1–S6 checklists and the exit test that unlocks the next lesson (placeholder lessons until the book is here).
+- **Phase 1, lessons:** Msutong lessons with S1–S6 checklists and the exit test that unlocks the next lesson (placeholder lessons until the book is here). Lesson audio is imported and split into sentences with Whisper; S1 has a blind-listening player, S4 a sentence-by-sentence shadowing coach.
 
 It draws, it doesn't grade. You rate yourself *good* / *again*. Plan and decisions: [mandarin-app-plan.md](../../mandarin-app-plan.md).
 
@@ -23,7 +23,18 @@ npm run check:drills   # every drill has its audio
 npm run dev            # http://localhost:3001 (the English app uses 3000)
 ```
 
-`data/` (audio, recordings, `app.db`) is not committed.
+`data/` (audio, recordings, `app.db`) and `.venv/` are not committed.
+
+**Lesson audio** (once you have the book) needs Whisper, which runs in its own Python environment (~1.3 GB, includes PyTorch). It uses the `mlx-community/whisper-large-v3-turbo` model from `~/.cache/huggingface` (downloaded on first use if missing, ~1.6 GB):
+
+```bash
+python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+
+npm run import:lesson -- msutong-1-01 ~/path/to/bai1-dialogue.mp3   # copy into data/books/ (--replace to swap)
+npm run split:lesson -- msutong-1-01                                # Whisper → sentences (--replace to redo)
+```
+
+Then fix any wrong text on the lesson page (the book is the truth). To try it without the book: `npm run sample:lesson` makes a Mac-voice test dialogue in `data/books/sample/sample.mp3`.
 
 ## Pages
 
@@ -32,7 +43,7 @@ npm run dev            # http://localhost:3001 (the English app uses 3000)
 | `/` | **Today:** first run asks for your start date (never guessed). Then: Block A and B items for today (by start date, phase and progress), tick them off, "tired today" (Block A only), minutes studied vs 2h30. **Begin** opens the focus room. Change the start date at the bottom |
 | `/focus` | Fullscreen, only today's items. In-app items open inside; outside items (ear time, flashcards, tutor) get a countdown that keeps running when you leave fullscreen. Leaving fullscreen pauses the rest. Hold "hold to leave" 5 s to quit early |
 | `/lessons` | Lessons with status (passed / current) and steps done |
-| `/lessons/<id>?s=<1–7>` | S1–S6 checklists from the study plan, a session timer, and the exit test (7). **Pass** needs the 3 required checks; then Today moves to the next lesson (from tomorrow) |
+| `/lessons/<id>?s=<1–7>` | S1–S6 checklists from the study plan, a session timer, and the exit test (7). **Pass** needs the 3 required checks; then Today moves to the next lesson (from tomorrow). With audio: the dialogue player; "Show the text" (closed by default: S1 is book closed) to play and fix each sentence; **S1** plays the dialogue 3× with the text hidden + notes; **S4** coaches stages A (2× 1.0) · B (3× 0.75) · C (5×) · D (5×, 1 s lag) · E (3×, text hidden) per sentence, then record yourself (R, only in the Record stage), play native → yours, note the single worst thing, and record again (2 takes per sentence). Steps tick themselves when every sentence is done. A new split or import removes the old recordings, which belonged to the old sentences |
 | `/drills` | Drill groups: the 4 tones · z/zh/j · -n/-ng and ü · 20 tone pairs · tone changes (sandhi) |
 | `/practice/<group>` | ▶ native (**N**) → record (**Space**, stops by itself after 4 s) → both lines on one chart → ▶ yours (**Y**) → rate **G**ood / **A**gain (good moves to the next drill) · **← →** |
 | `/quiz` | 20 random syllables (5 per tone). Keys **1–4** answer, **R** replay, **Enter** next. Target: 9 out of 10 |
@@ -68,6 +79,7 @@ Sunday: off. Study time counts while you're active on a study page (input in the
 | `npm run test:pitch` | The engine names the tone of all ~1,660 native syllables (file names give the answer). Must be ≥ 90% on the files not used to tune it (now 93.9%). Also checks every drill's native line is usable |
 | `npm run check:drills` | Every drill item has its audio file |
 | `npm run check:plan` | Today's plan for a whole fake schedule: phases, Sundays, S1–S6, tutor days, tired days, 2h30 totals |
+| `npm run check:split` | The Whisper sentence split on the sample dialogue (known text): sentence count, no overlaps, ≤ 5% wrong characters (now 8/8, 1.5%) |
 | `npm run build:quiz` | Rebuilds `content/quiz-syllables.json`: leaves out 31 clipped recordings (< 100 ms of voice) |
 | `npm run lint` · `npx tsc --noEmit` · `npm run build` | Lint, types, build |
 
@@ -75,6 +87,8 @@ There are no automatic tests for the pages; they were checked by hand in Chrome 
 
 ## Known limits
 
+- **S4 has no pitch lines, on purpose.** Whole-sentence lines were tested (same sentence vs different sentences, two voices, two speeds) and could not tell them apart: correlation 0.06–0.77 for the same sentence vs 0.01–0.60 for different ones. Feedback in S4 is by ear: native → yours.
+- Chrome plays no sound before your first click on a page; the first ▶ is that click.
 - All native lines come from **one speaker per set** (Chen Wang: syllables, Yue Tan: words). The tone-guess rules were tuned on Chen Wang.
 - **Neutral tone** (谢谢 xièxie) has no fixed shape: look, don't judge.
 - The audio has no 不 + T1/T2/T3 words (不吃, 不来), so the 不 drill only shows bú before T4.

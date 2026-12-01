@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import lessons from "../content/lessons.json" with { type: "json" };
-import { AUDIO_TYPES, lessonAudio, lessonAudioPath, saveLessonAudio } from "../lib/lesson-audio.ts";
+import { AUDIO_TYPES, clearSentences, lessonAudio, lessonAudioPath, saveLessonAudio } from "../lib/lesson-audio.ts";
 
 const args = process.argv.slice(2);
 const replace = args.includes("--replace");
@@ -46,6 +46,9 @@ fs.mkdirSync(path.dirname(dest), { recursive: true });
 if (existing) fs.rmSync(lessonAudioPath(lessonId, existing.file), { force: true });
 fs.copyFileSync(file, dest);
 saveLessonAudio(lessonId, { file: path.basename(dest), original: path.basename(file), duration });
+const cleared = existing ? clearSentences(lessonId) : { sentences: 0, recordings: 0 };
 
 const shown = path.relative(process.cwd(), dest);
 console.log(`✓ ${lesson.title} (${lessonId}): ${path.basename(file)}, ${duration.toFixed(1)} s → ${shown.startsWith("..") ? dest : shown}`);
+if (cleared.sentences) console.log(`  the old ${cleared.sentences} sentences${cleared.recordings ? ` and ${cleared.recordings} S4 recordings` : ""} were removed (they matched the old audio)`);
+console.log(`  next: npm run split:lesson -- ${lessonId}`);

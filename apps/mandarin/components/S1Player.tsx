@@ -14,6 +14,7 @@ const WHOLE = -1; // segment id for "the whole dialogue"
  */
 export function S1Player({
   lessonId,
+  src,
   duration,
   checks,
   note,
@@ -21,13 +22,14 @@ export function S1Player({
   onNote,
 }: {
   lessonId: string;
+  src: string;
   duration: number;
   checks: Set<string>;
   note: string;
   onTick: (key: string) => void;
   onNote: (text: string) => void;
 }) {
-  const { play, stop, playing, position } = useSegmentPlayer(`/api/lessons/${encodeURIComponent(lessonId)}/audio`);
+  const { play, stop, playing, position } = useSegmentPlayer(src);
   const storeKey = `s1plays:${lessonId}`;
   const [count, setCount] = useState(() => {
     try {
@@ -38,7 +40,8 @@ export function S1Player({
   });
   const [inRow, setInRow] = useState(true);
   const [gap, setGap] = useState<number | null>(null); // seconds until the next play
-  const cancelled = useRef(false);
+  // each run gets a number; Stop (or a new run) bumps it, so an older run sees it's stale after every await
+  const run = useRef(0);
   const listened = checks.has(stepKey(1, "listen-3x"));
   const replayed = checks.has(stepKey(1, "replay"));
 
@@ -48,36 +51,37 @@ export function S1Player({
     } catch {}
   }, [storeKey, count]);
 
-  const waitGap = async () => {
+  const waitGap = async (me: number) => {
     for (let s = GAP_S; s > 0; s--) {
-      if (cancelled.current) return false;
+      if (run.current !== me) return false;
       setGap(s);
       await new Promise((r) => setTimeout(r, 1000));
     }
+    if (run.current !== me) return false;
     setGap(null);
-    return !cancelled.current;
+    return true;
   };
 
   const listen = async () => {
-    cancelled.current = false;
+    const me = ++run.current;
     let n = count;
     while (n < PLAYS) {
       const finished = await play(WHOLE, 0, duration);
-      if (!finished || cancelled.current) return;
+      if (!finished || run.current !== me) return;
       n += 1;
       setCount(n);
       if (n === PLAYS && !listened) onTick(stepKey(1, "listen-3x"));
-      if (n === PLAYS || !inRow || !(await waitGap())) return;
+      if (n === PLAYS || !inRow || !(await waitGap(me))) return;
     }
   };
 
   const replay = async () => {
-    cancelled.current = false;
-    if ((await play(WHOLE, 0, duration)) && !replayed) onTick(stepKey(1, "replay"));
+    const me = ++run.current;
+    if ((await play(WHOLE, 0, duration)) && run.current === me && !replayed) onTick(stepKey(1, "replay"));
   };
 
   const halt = () => {
-    cancelled.current = true;
+    run.current++;
     setGap(null);
     stop();
   };

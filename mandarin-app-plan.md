@@ -88,3 +88,25 @@ Decisions:
 - Not built: the "every 5 lessons, one review session" rule.
 
 Next (when the book is here): lesson audio import → sentence split with Whisper (zh) → S1 blind listening and S4 sentence-by-sentence shadowing with per-sentence tone lines → S6 output recorder.
+
+---
+
+# v3 — lesson audio, S1 and S4 (built 2026-12-01, before the book)
+
+| # | Step | Done |
+|---|---|---|
+| 0 | mlx-whisper in `apps/mandarin/.venv` (1.3 GB incl. PyTorch) using the already-downloaded large-v3-turbo model | ✓ |
+| 1 | Sample dialogue (8 lines, my own text) read by Mac voices Tingting + Reed — testing only | ✓ |
+| 2 | `import:lesson`: audio → `data/books/<lesson>/`; audio route with byte ranges | ✓ |
+| 3 | `split:lesson`: Whisper → sentences (8/8, 1.5% wrong characters on the sample); play + fix each sentence | ✓ |
+| 4 | S1 player: 3× text hidden, auto-ticks, notes | ✓ |
+| 5 | S4 shadowing: stages A–E per sentence, record, native → yours, "single worst thing" note | ✓ |
+
+Decisions:
+- **S4 feedback by ear, no pitch lines.** Tested first: whole-sentence lines can't tell the same sentence from a different one (see the README). The user chose "by ear". A later experiment could align syllables with Whisper on your recording; untested.
+- **Sentence text is editable** and the book is the truth; Whisper's version is kept to undo.
+- **Text hidden by default** on the lesson page (S1 = book closed), and the full list is hidden during S4.
+- **"Record stage E" needs 2 takes per sentence** (reviewer finding): the plan's loop is record → fix the single worst thing → re-record.
+- **A new split or import removes the old S4 recordings and progress** (reviewer finding): they are stored by sentence number, which means another sentence after a re-split.
+
+When the book arrives: fix `content/lessons.json` (titles, count), import + split each lesson, set the start date.
