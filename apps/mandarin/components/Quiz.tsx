@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, pct } from "@/lib/client";
 import { nativeUrl } from "@/lib/drills";
 import { marked } from "@/lib/pinyin";
+import { useFocus } from "./focus-context";
+import { useStudyClock } from "./study-clock";
 
 const ROUND = 20; // 5 per tone, shuffled
 const TONES = [1, 2, 3, 4] as const;
@@ -34,6 +36,8 @@ export function Quiz() {
   const [error, setError] = useState<string | null>(null); // the syllable list didn't load: nothing to show
   const [saveError, setSaveError] = useState<string | null>(null); // one answer wasn't saved: keep going
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const { paused } = useFocus();
+  useStudyClock();
 
   useEffect(() => {
     api<{ syllables: string[] }>("/api/quiz").then(
@@ -89,7 +93,7 @@ export function Quiz() {
   // keyboard: 1–4 answer · R replay · Enter/Space next
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey) return;
+      if (paused || e.metaKey || e.ctrlKey) return;
       if (["1", "2", "3", "4"].includes(e.key)) answer(Number(e.key));
       else if (e.key.toLowerCase() === "r") play(current);
       else if (e.key === "Enter" || e.key === " ") {
@@ -100,7 +104,7 @@ export function Quiz() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answer, play, current, next, done, restart]);
+  }, [paused, answer, play, current, next, done, restart]);
 
   if (error) return <p className="text-sm text-bad">{error}</p>;
   if (!all) return <p className="text-sm text-muted">Loading…</p>;

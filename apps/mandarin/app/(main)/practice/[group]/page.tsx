@@ -8,7 +8,7 @@ export default async function PracticePage({ params }: PageProps<"/practice/[gro
   if (!group) notFound();
   return (
     <main className="mx-auto w-full max-w-4xl px-6 py-10">
-      <Link href="/" className="link">
+      <Link href="/drills" className="link">
         ← Drills
       </Link>
       <div className="mt-8">

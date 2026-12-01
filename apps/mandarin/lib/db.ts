@@ -26,6 +26,15 @@ export function db(): DatabaseSync {
       answer INTEGER NOT NULL, at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS quiz_at ON quiz_answers(at);
+    -- today's plan: settings (start date), items ticked off per day, tired days, passed lessons
+    CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS day_done (day TEXT NOT NULL, item_key TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (day, item_key));
+    CREATE TABLE IF NOT EXISTS tired_days (day TEXT PRIMARY KEY);
+    CREATE TABLE IF NOT EXISTS lesson_progress (lesson_id TEXT PRIMARY KEY, passed_at TEXT NOT NULL);
+    -- ticks inside a lesson: session steps ("s1:listen-3x") and exit checks ("exit:handwrite")
+    -- seconds you actually studied, per local day (see components/study-clock.ts)
+    CREATE TABLE IF NOT EXISTS study_time (day TEXT PRIMARY KEY, seconds INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS lesson_checks (lesson_id TEXT NOT NULL, check_key TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (lesson_id, check_key));
   `);
   globalForDb.__db = d;
   return d;

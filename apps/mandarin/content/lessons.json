@@ -1,0 +1,16 @@
+{
+  "note": "Placeholder lessons until you have the book: fix the titles and the count from Msutong Sơ cấp 1's table of contents (mục lục). Only append or rename; ids are stored with your progress.",
+  "book": "Msutong Sơ cấp 1",
+  "lessons": [
+    { "id": "msutong-1-01", "title": "Bài 1" },
+    { "id": "msutong-1-02", "title": "Bài 2" },
+    { "id": "msutong-1-03", "title": "Bài 3" },
+    { "id": "msutong-1-04", "title": "Bài 4" },
+    { "id": "msutong-1-05", "title": "Bài 5" },
+    { "id": "msutong-1-06", "title": "Bài 6" },
+    { "id": "msutong-1-07", "title": "Bài 7" },
+    { "id": "msutong-1-08", "title": "Bài 8" },
+    { "id": "msutong-1-09", "title": "Bài 9" },
+    { "id": "msutong-1-10", "title": "Bài 10" }
+  ]
+}

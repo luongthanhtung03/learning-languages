@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { api, pct } from "@/lib/client";
 import type { Attempt } from "@/lib/db";
 import { GROUPS, drillById } from "@/lib/drills";
-import { type Stats, sumScore } from "./Home";
+import { type Stats, sumScore } from "./Drills";
+import { TimeChart } from "./StudyTime";
 import { ToneChart } from "./ToneChart";
+import type { StudyTime } from "@/lib/study-time";
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -13,9 +15,11 @@ export function Progress() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [time, setTime] = useState<StudyTime | null>(null);
 
   useEffect(() => {
     api<Stats>("/api/stats").then(setStats, (e: Error) => setError(e.message));
+    api<StudyTime>("/api/time").then(setTime, () => {});
     api<{ attempts: Attempt[] }>("/api/attempts?limit=20").then((r) => setAttempts(r.attempts), (e: Error) => setError(e.message));
   }, []);
 
@@ -27,8 +31,14 @@ export function Progress() {
 
   return (
     <div className="space-y-10">
+      {time && (
+        <section>
+          <h1 className="text-xl font-medium tracking-tight">Study time</h1>
+          <TimeChart data={time} />
+        </section>
+      )}
       <section>
-        <h1 className="text-xl font-medium tracking-tight">Ear quiz</h1>
+        <h2 className="text-lg font-medium tracking-tight">Ear quiz</h2>
         {stats.quiz.allTime.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No answers yet.</p>
         ) : (

@@ -1,6 +1,6 @@
 # Mandarin app — plan (v1: tone trainer)
 
-**Status (2026-11-30): v1 built, steps 0–5 done** — see [apps/mandarin/README.md](apps/mandarin/README.md). Not yet tried with a real voice.
+**Status:** v1 (tone trainer) built 2026-11-30. v2 (Today + focus + lesson skeleton + study time) built 2026-12-01 — see the end of this file and [apps/mandarin/README.md](apps/mandarin/README.md). Not yet tried with a real voice or the real book.
 
 For Phase 0 of [chinese-self-study-plan.md](chinese-self-study-plan.md). Build only what Nhai HSK and the notebook don't do: **tone feedback**.
 
@@ -62,3 +62,29 @@ Rules:
 - Neutral tone (谢谢 xièxie) has no fixed shape — show the line, don't judge it.
 - audio-cmn uses the **old** HSK 2000 word list. Fine for tone drills; don't use it as your HSK 3.0 word list (that's Nhai HSK's job).
 - Don't let building the app delay Phase 0. Phone voice recorder works until the app is ready.
+
+---
+
+# v2 — Today, focus, lesson skeleton (built 2026-12-01)
+
+Goal: one place that says what to do today, by the study plan, before the Msutong book arrives.
+
+| # | Step | Done |
+|---|---|---|
+| 1 | Plan logic `lib/plan.ts`: start date → phase, day, items (pure; `npm run check:plan`) | ✓ |
+| 2 | Today page (home); drills move to `/drills` | ✓ |
+| 3 | Focus room (fullscreen, pause on leave, outside items get a timer) | ✓ |
+| 4 | Lesson skeleton: placeholder lessons, S1–S6 checklists, exit test, pass → next lesson | ✓ |
+| 5 | Study time: active time + running timers, Today vs 2h30, 14-day chart | ✓ |
+
+Decisions:
+- **Default start date = next Monday** (7 Dec 2026), saved once, changeable on Today.
+- **Outside work counts by timer, not by activity.** Ear time on YouTube and S1–S6 in the book happen away from the app; their timers keep running when you leave fullscreen.
+- **Exit check "recognize ~90% of characters" is not required** — the study plan says "fail = carry forward".
+- Lessons are placeholders (Bài 1–10) until the book's table of contents is known.
+- **Today's session follows your progress, not the weekday** (reviewer finding): the first unfinished S1–S6 of the current lesson, then the exit test. Passing mid-week starts the next lesson at S1, never mid-cycle. The plan is built from progress as of the start of today, so it doesn't change during the day.
+- **Study time counts real elapsed time**, not timer ticks: Chrome slows timers in hidden tabs to once a minute (reviewer finding).
+- **Tutor months count from the start date**, like the milestones. A booked tutor session stays on a tired day.
+- Not built: the "every 5 lessons, one review session" rule.
+
+Next (when the book is here): lesson audio import → sentence split with Whisper (zh) → S1 blind listening and S4 sentence-by-sentence shadowing with per-sentence tone lines → S6 output recorder.

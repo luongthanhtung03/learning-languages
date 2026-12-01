@@ -1,6 +1,9 @@
-# Mandarin tone trainer
+# Mandarin practice
 
-A local web app for Phase 0 of [chinese-self-study-plan.md](../../chinese-self-study-plan.md): sound only. Hear a native speaker, record yourself, and see **your pitch line next to the native line**. Plus an ear quiz: hear a syllable, name its tone.
+A local web app for [chinese-self-study-plan.md](../../chinese-self-study-plan.md):
+- **Today + focus:** the day's 2h30 plan (Block A + B) by phase and weekday, in a fullscreen focus room, with study time against the goal.
+- **Phase 0, tone trainer:** hear a native speaker, record yourself, and see **your pitch line next to the native line**. Plus an ear quiz: hear a syllable, name its tone.
+- **Phase 1, lesson skeleton:** Msutong lessons with S1–S6 checklists and the exit test that unlocks the next lesson (placeholder lessons until the book is here).
 
 It draws, it doesn't grade. You rate yourself *good* / *again*. Plan and decisions: [mandarin-app-plan.md](../../mandarin-app-plan.md).
 
@@ -26,10 +29,28 @@ npm run dev            # http://localhost:3001 (the English app uses 3000)
 
 | Page | What |
 |---|---|
-| `/` | Drill groups: the 4 tones · z/zh/j · -n/-ng and ü · 20 tone pairs · tone changes (sandhi) |
+| `/` | **Today:** Block A and B items for today (by start date, phase and weekday), tick them off, "tired today" (Block A only), minutes studied vs 2h30. **Begin** opens the focus room. Change the start date at the bottom |
+| `/focus` | Fullscreen, only today's items. In-app items open inside; outside items (ear time, flashcards, tutor) get a countdown that keeps running when you leave fullscreen. Leaving fullscreen pauses the rest. Hold "hold to leave" 5 s to quit early |
+| `/lessons` | Lessons with status (passed / current) and steps done |
+| `/lessons/<id>?s=<1–7>` | S1–S6 checklists from the study plan, a session timer, and the exit test (7). **Pass** needs the 3 required checks; then Today moves to the next lesson (from tomorrow) |
+| `/drills` | Drill groups: the 4 tones · z/zh/j · -n/-ng and ü · 20 tone pairs · tone changes (sandhi) |
 | `/practice/<group>` | ▶ native (**N**) → record (**Space**, stops by itself after 4 s) → both lines on one chart → ▶ yours (**Y**) → rate **G**ood / **A**gain (good moves to the next drill) · **← →** |
 | `/quiz` | 20 random syllables (5 per tone). Keys **1–4** answer, **R** replay, **Enter** next. Target: 9 out of 10 |
-| `/progress` | Quiz score per tone (last 100, all time, per day), recordings per drill group, your recent recordings |
+| `/progress` | Study time (14 days vs goal), quiz score per tone (last 100, all time, per day), recordings per drill group, your recent recordings |
+
+## Today's plan (`lib/plan.ts`)
+
+| | Phase 0 (first 12 Mon–Sat days) | Phase 1 (after) |
+|---|---|---|
+| Block A | Ear quiz 20 · drill group of the day 35 (tones → z/zh/j → -n/-ng → tone pairs → sandhi) · redo "again" 20 | Flashcards 10 (20 on Monday) · the first session S1–S6 of the current lesson you haven't finished; after S6, the exit test |
+| Block B | Ear time 75 (day 12: 45 + tutor pronunciation check 30) | Ear time 45 + review older lessons 30 · tutor instead on Saturday from month 2, also Wednesday from month 4 (months count from your start date) |
+| Tired day | Block A + 10 min shadowing out loud (a booked tutor session stays) | same |
+
+Today's plan uses your progress **as of the start of today**: passing a lesson or finishing a session this afternoon changes tomorrow's plan, not today's (so today's items don't change under you).
+
+Sunday: off. Study time counts while you're active on a study page (input in the last 2 min, focus not paused), or while an outside/lesson timer runs.
+
+**Content files:** `content/lessons.json` (fix titles and count from the book's mục lục: rename or append only, ids hold your progress) · `content/lesson-cycle.json` (S1–S6 steps and exit checks: reword freely, keep the ids).
 
 ## How the lines work
 
@@ -37,7 +58,7 @@ npm run dev            # http://localhost:3001 (the English app uses 3000)
 2. **Clean-up:** octave errors folded back, jumps of > 4 semitones in 10 ms removed (a voice can't do that), blips under 50 ms dropped, a 5-frame median filter.
 3. **Shape:** from the first to the last voiced moment, gaps filled, stretched to 40 points, in **semitones around the speaker's normal voice**. So a male and a female voice are compared by shape, not by height.
    - Native speakers' normal voice: measured once (252 Hz syllables, 257 Hz words, `lib/drills.ts`).
-   - Yours: the median of your last 40 recordings. Until you have 5, your line's height is a guess (its shape is still right).
+   - Yours: the median of your last 40 recordings in the tone-balanced groups (The 4 tones, 20 tone pairs). Other groups are mostly one tone and would skew it. Until you have 5, your line's height is a guess (its shape is still right).
 4. Time is stretched, so in two-syllable words the syllables may not line up exactly if your rhythm differs. Compare the shape of each half.
 
 ## Checks
@@ -46,10 +67,11 @@ npm run dev            # http://localhost:3001 (the English app uses 3000)
 |---|---|
 | `npm run test:pitch` | The engine names the tone of all ~1,660 native syllables (file names give the answer). Must be ≥ 90% on the files not used to tune it (now 93.9%). Also checks every drill's native line is usable |
 | `npm run check:drills` | Every drill item has its audio file |
+| `npm run check:plan` | Today's plan for a whole fake schedule: phases, Sundays, S1–S6, tutor days, tired days, 2h30 totals |
 | `npm run build:quiz` | Rebuilds `content/quiz-syllables.json`: leaves out 31 clipped recordings (< 100 ms of voice) |
 | `npm run lint` · `npx tsc --noEmit` · `npm run build` | Lint, types, build |
 
-There are no automatic tests for the pages; they were checked by hand in Chrome (with a fake microphone for the recording path).
+There are no automatic tests for the pages; they were checked by hand in Chrome (with a fake microphone for the recording path, and faked fullscreen for the focus room: Chrome blocks real fullscreen for automated clicks).
 
 ## Known limits
 

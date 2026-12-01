@@ -5,6 +5,8 @@ import { analyse, analyseUrl, decode, shapeOf } from "@/lib/audio";
 import { api } from "@/lib/client";
 import type { Attempt, Rating } from "@/lib/db";
 import { type DrillGroup, nativeRefHz, nativeUrl } from "@/lib/drills";
+import { useFocus } from "./focus-context";
+import { useStudyClock } from "./study-clock";
 import { type Line, Legend, ToneChart } from "./ToneChart";
 import { useRecorder } from "./useRecorder";
 
@@ -23,6 +25,8 @@ export function Practice({ group }: { group: DrillGroup }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const rec = useRecorder();
+  const { paused } = useFocus();
+  useStudyClock();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const autoStop = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -163,7 +167,7 @@ export function Practice({ group }: { group: DrillGroup }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // e.repeat: holding Space would otherwise stop the recording it just started
-      if (e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.metaKey || e.ctrlKey) return;
+      if (paused || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.metaKey || e.ctrlKey) return;
       const k = e.key.toLowerCase();
       if (k === " ") {
         e.preventDefault();
@@ -177,7 +181,7 @@ export function Practice({ group }: { group: DrillGroup }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [toggleRecord, play, drill.audio, mine, rate, go, idx]);
+  }, [paused, toggleRecord, play, drill.audio, mine, rate, go, idx]);
 
   const lines: Line[] = [];
   if (previous?.drillId === drill.id && !mine) lines.push({ kind: "previous", shape: previous.shape });

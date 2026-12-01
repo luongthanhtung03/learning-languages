@@ -13,7 +13,7 @@ export const sumScore = (rows: ToneScore[]) => {
   return total ? rows.reduce((s, r) => s + r.right, 0) / total : null;
 };
 
-export function Home() {
+export function Drills() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {

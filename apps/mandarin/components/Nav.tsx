@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
+  { href: "/lessons", label: "Lessons" },
+  { href: "/drills", label: "Drills" },
   { href: "/quiz", label: "Ear quiz" },
   { href: "/progress", label: "Progress" },
 ];

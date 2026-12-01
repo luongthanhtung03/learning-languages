@@ -10,7 +10,8 @@
     "lint": "eslint",
     "check:drills": "node scripts/check-drills.mjs",
     "test:pitch": "node scripts/test-pitch.ts",
-    "build:quiz": "node scripts/build-quiz-list.ts"
+    "build:quiz": "node scripts/build-quiz-list.ts",
+    "check:plan": "node scripts/check-plan.ts"
   },
   "dependencies": {
     "next": "16.3.6",

@@ -1,0 +1,82 @@
+{
+  "source": "chinese-self-study-plan.md → Phase 1 — The lesson cycle, and Verify — the exit test. Step ids are stored with your ticks: change the text freely, but keep the ids.",
+  "sessions": [
+    {
+      "no": 1,
+      "title": "Blind listening + vocab",
+      "minutes": 45,
+      "steps": [
+        { "id": "listen-3x", "text": "Dialogue audio 3×, book closed. Note only: how many speakers, where, what mood." },
+        { "id": "warm-up", "text": "Warm-up section (Khởi động)." },
+        { "id": "vocab-han-viet", "text": "Vocab list + audio. Write the Hán-Việt next to each word (银行 → ngân hàng, 学习 → học tập)." },
+        { "id": "cards", "text": "Make 8–12 cards. Front = audio + full sentence. Never word → meaning alone." },
+        { "id": "replay", "text": "Replay the audio, book still closed." }
+      ]
+    },
+    {
+      "no": 2,
+      "title": "Grammar + decode + video",
+      "minutes": 60,
+      "steps": [
+        { "id": "grammar-3", "text": "Grammar section: write 3 sentences of your own per point, about your real life. Mark unsure ones “?”." },
+        { "id": "decode", "text": "Read the dialogue: 10 seconds per sentence, then check. Guess compounds from known characters (火车站 = fire + vehicle + station); look up unknown characters and idioms." },
+        { "id": "read-aloud", "text": "Read aloud once, slowly." },
+        { "id": "video", "text": "NOW watch the lesson walkthrough video (15–20 min), one pass only. Never before the steps above." }
+      ]
+    },
+    {
+      "no": 3,
+      "title": "Drills",
+      "minutes": 45,
+      "steps": [
+        { "id": "exercises", "text": "Msutong exercises. Listening first, written after." },
+        { "id": "fix-wrong", "text": "Whatever you got wrong → find the same point on Nhai HSK and drill it." }
+      ]
+    },
+    {
+      "no": 4,
+      "title": "Shadowing",
+      "minutes": 40,
+      "steps": [
+        { "id": "a-silent", "text": "A. Silent read-along, 2×." },
+        { "id": "b-slow", "text": "B. Aloud with the audio at 0.75×, text visible, 3–5×." },
+        { "id": "c-normal", "text": "C. Same at 1.0×, 5×. Don't live at 0.75×." },
+        { "id": "d-lag", "text": "D. 1-second lag, text visible, 5×." },
+        { "id": "e-no-text", "text": "E. No text, 3×." },
+        { "id": "record-e", "text": "Record stage E. Compare with the native audio. Fix the single worst thing only. Re-record." }
+      ]
+    },
+    {
+      "no": 5,
+      "title": "Handwriting",
+      "minutes": 45,
+      "note": "Stroke order: top → bottom, left → right · horizontal before crossing vertical (十) · outside before inside, close the box last (国) · center before sides (小) · left-falling before right-falling (人).",
+      "steps": [
+        { "id": "write-3x", "text": "Per character: watch the stroke animation → write it 3× in your notebook, saying it aloud." },
+        { "id": "from-memory", "text": "Cover, write from memory, check. Retrieval, not repetition." },
+        { "id": "recall-yesterday", "text": "Recall yesterday's characters before writing new ones." },
+        { "id": "type-sentences", "text": "Type the sentence exercises; don't handwrite those." }
+      ]
+    },
+    {
+      "no": 6,
+      "title": "Output",
+      "minutes": 60,
+      "steps": [
+        { "id": "rewrite", "text": "Rewrite the dialogue with your own facts. Same patterns, your life. Recombine, don't expand: no googling new words." },
+        { "id": "say-recorded", "text": "Say it out loud, no notes, recorded. Stall > 3 s = back to S4." },
+        { "id": "tutor", "text": "From month 2: bring it to your tutor. “Force me to use this grammar point.”" },
+        { "id": "missing-words", "text": "Anything you wanted to say but couldn't → straight into flashcards." }
+      ]
+    }
+  ],
+  "exit": {
+    "note": "Don't advance because you finished the pages. Cold, book closed.",
+    "checks": [
+      { "id": "dialogue-first-play", "text": "Understand the dialogue audio at 1.0× on the first play.", "fail": "Redo S4", "required": true },
+      { "id": "grammar-10s", "text": "3 sentences with the new grammar, about your life, within 10 seconds each.", "fail": "Redo S6", "required": true },
+      { "id": "recognize-90", "text": "Recognize ~90% of the new characters.", "fail": "Carry forward: it catches up", "required": false },
+      { "id": "handwrite", "text": "Handwrite the lesson's characters from memory.", "fail": "Redo S5", "required": true }
+    ]
+  }
+}
